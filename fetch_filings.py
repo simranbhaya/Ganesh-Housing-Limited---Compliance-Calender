@@ -7,7 +7,7 @@ Runs automatically on GitHub (see .github/workflows/fetch-filings.yml) and saves
 which the dashboard reads. Can also be run by hand:  pip install requests ; python fetch_filings.py
 """
 import json, sys, time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import requests
 
 SYMBOL, SCRIP = "GANESHHOU", "526367"
@@ -17,6 +17,13 @@ OUT = "filings.json"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+def month_ranges():
+    d = FROM
+    while d <= TO:
+        nxt = date(d.year + (d.month == 12), (d.month % 12) + 1, 1)
+        yield d, min(nxt - timedelta(days=1), TO)
+        d = nxt
 
 def nse():
     out = []
@@ -28,20 +35,25 @@ def nse():
             s.get(host + "/", timeout=20)                       # picks up the session cookies
             s.get(host + "/companies-listing/corporate-filings-announcements", timeout=20)
             time.sleep(1)
-            r = s.get(host + "/api/corporate-announcements", timeout=30, params={
-                "index": "equities", "symbol": SYMBOL,
-                "from_date": FROM.strftime("%d-%m-%Y"), "to_date": TO.strftime("%d-%m-%Y")})
-            r.raise_for_status()
-            for a in r.json():
-                dt = (a.get("an_dt") or a.get("sort_date") or "")[:11]
-                d = None
-                for f in ("%d-%b-%Y", "%Y-%m-%d"):
-                    try: d = datetime.strptime(dt.strip(), f).date(); break
-                    except ValueError: pass
-                if not d: continue
-                out.append({"date": d.isoformat(),
-                            "subject": ((a.get("desc") or "") + " " + (a.get("attchmntText") or "")).strip(),
-                            "pdf": a.get("attchmntFile") or "", "source": "NSE"})
+            for a_from, a_to in month_ranges():                 # one month at a time, so no result cap is hit
+                r = s.get(host + "/api/corporate-announcements", timeout=30, params={
+                    "index": "equities", "symbol": SYMBOL,
+                    "from_date": a_from.strftime("%d-%m-%Y"), "to_date": a_to.strftime("%d-%m-%Y")})
+                r.raise_for_status()
+                n_month = 0
+                for a in r.json():
+                    dt = (a.get("an_dt") or a.get("sort_date") or "")[:11]
+                    d = None
+                    for f in ("%d-%b-%Y", "%Y-%m-%d"):
+                        try: d = datetime.strptime(dt.strip(), f).date(); break
+                        except ValueError: pass
+                    if not d: continue
+                    n_month += 1
+                    out.append({"date": d.isoformat(),
+                                "subject": ((a.get("desc") or "") + " " + (a.get("attchmntText") or "")).strip(),
+                                "pdf": a.get("attchmntFile") or "", "source": "NSE"})
+                print(f"  NSE {a_from:%b %Y}: {n_month}")
+                time.sleep(0.5)
             print(f"NSE: {len(out)} announcements")
             return out
         except Exception as e:
