@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Housing Limited — Compliance Calendar FY 2026-27</title>
+<style>
+:root{
+  /* brand palette taken from the company logo — red #dd2127 and black. */
+  --brand:#dd2127; --brand-2:#a5151a; --gold:#dd2127; --btn:#c01b22;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f4f3f1;
+  --ink:#141414; --ink-dim:#5c5c5c; --ink-faint:#8e8e8e;
+  --line:rgba(20,20,20,.16); --line-soft:rgba(20,20,20,.08);
+  --navy:#141414; --teal:#a5151a; --teal-soft:rgba(221,33,39,.08);
+  --amber:#8a5a0a; --amber-soft:rgba(138,90,10,.11);
+  --rose:#b3161c; --rose-soft:rgba(179,22,28,.10);
+  --sage:#2f6b3a; --sage-soft:rgba(47,107,58,.11);
+  --slate:#6a6a6a; --slate-soft:rgba(106,106,106,.10);
+  --shadow:0 1px 2px rgba(20,20,20,.05),0 8px 24px -16px rgba(20,20,20,.28);
+  --mono:'Times New Roman',Times,Georgia,serif;
+  --sans:'Times New Roman',Times,Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --brand:#ff6b70; --brand-2:#ff8f93; --gold:#ff6b70; --btn:#c01b22;
+    --bg:#121212; --surface:#1a1a1a; --surface-2:#232323;
+    --ink:#f2f0ee; --ink-dim:#a9a5a2; --ink-faint:#7c7875;
+    --line:rgba(242,240,238,.15); --line-soft:rgba(242,240,238,.08);
+    --navy:#f2f0ee; --teal:#ff8f93; --teal-soft:rgba(255,107,112,.12);
+    --amber:#d9a94a; --amber-soft:rgba(217,169,74,.13);
+    --rose:#ff7b80; --rose-soft:rgba(255,123,128,.13);
+    --sage:#8ec98f; --sage-soft:rgba(142,201,143,.13);
+    --slate:#a9a5a2; --slate-soft:rgba(169,165,162,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;
+  background-color:#ffffff;
+  background-image:none;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px 80px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ============ auth ============ */
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.auth-card{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:30px 32px 28px}
+.auth-brand{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.monogram{width:48px;height:48px;flex:0 0 48px;border:1px solid var(--line);background:var(--navy);color:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.06em}
+.auth-brand h1{margin:0;font-size:18px;font-weight:600;line-height:1.2}
+.auth-brand p{margin:3px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
+.auth h2{font-size:15px;margin:0 0 4px;font-weight:600}
+.auth .hint{font-size:12.5px;color:var(--ink-dim);margin:0 0 18px;line-height:1.45}
+.field{margin-bottom:13px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.field input,.field select{width:100%;font-family:var(--sans);font-size:14px;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
+.field input:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:-1px}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:9px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:2px;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{border-color:var(--ink-dim)}
+.btn-primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn-primary:hover{background:#8e1216;border-color:#8e1216}
+.btn-sm{padding:5px 9px;font-size:10.5px}
+.btn-ghost{background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.auth .btn-primary{width:100%;margin-top:6px;padding:11px}
+.err{color:var(--rose);font-size:12.5px;margin:8px 0 0;min-height:16px}
+.accounts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.acc-chip{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink-dim)}
+.acc-chip:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ============ top bar ============ */
+.topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);border-top:3px solid var(--brand);box-shadow:0 1px 0 rgba(20,20,20,.04)}
+.tb-logo{height:74px;width:auto;display:block;flex:0 0 auto}
+@media (prefers-color-scheme: dark){ .tb-logo{background:#fff;padding:6px 8px;border-radius:2px} }
+.tb-brandtext{display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--line);padding-left:18px;min-width:0}
+.tb-name{font-size:23px;font-weight:700;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.tb-sub{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--btn);font-weight:700;line-height:1.1}
+.tb-in{max-width:1240px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tb-mark{width:32px;height:32px;flex:0 0 32px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em}
+.tb-codes{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.02em;line-height:1.4}
+.tb-codes a{color:var(--ink-dim);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.tb-codes a:hover{color:var(--btn);border-bottom-color:var(--brand);text-decoration:none}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tb-who{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.tb-who select{font-family:var(--sans);font-size:12px;padding:5px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;max-width:190px}
+.tb-user{font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-align:right;line-height:1.35}
+.tb-user b{display:block;color:var(--ink);font-weight:500;font-size:11.5px}
+
+/* ============ tabs ============ */
+.tabs{position:sticky;top:104px;z-index:55;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:1240px;margin:0 auto;padding:0 26px;display:flex;gap:2px;overflow-x:auto}
+.tab{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;padding:12px 15px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-dim);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--btn);border-bottom-color:var(--brand);font-weight:700}
+.tab .pill{display:inline-block;min-width:17px;padding:0 4px;margin-left:6px;background:var(--rose-soft);color:var(--rose);border-radius:9px;font-size:9.5px;text-align:center;line-height:15px;vertical-align:1px}
+.panel{display:none}
+.panel.active{display:block}
+
+/* ============ sections ============ */
+section{margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.12em;padding-top:2px}
+.sec-head h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.sec-head p{margin:0;font-size:13px;color:var(--ink-dim);flex:1 1 320px;min-width:0}
+.rule{height:1px;background:var(--line);margin:0 0 18px}
+
+/* ============ hero ============ */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero-main{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px 26px 22px;position:relative;overflow:hidden}
+.hero-main::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;background:radial-gradient(circle,var(--teal-soft),transparent 68%);pointer-events:none}
+.hero-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.hero-count{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.hero-count b{font-size:64px;line-height:.95;font-weight:600;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
+.hero-count span{font-size:13px;color:var(--ink-dim)}
+.hero-next{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.hero-next .t{font-size:16px;font-weight:600;line-height:1.3}
+.hero-next .d{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin-top:5px}
+.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);padding:15px 16px;min-width:0}
+.kpi .n{font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11.5px;color:var(--ink-dim);margin-top:3px;line-height:1.35}
+.kpi.is-soon .n{color:var(--amber)}
+.kpi.is-rose .n{color:var(--rose)}
+.kpi.is-teal .n{color:var(--teal)}
+.kpi.is-sage .n{color:var(--sage)}
+
+/* ============ strip ============ */
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:20px;align-items:end}
+.mo{text-align:center;min-width:0}
+.mo .bar{background:var(--teal);opacity:.85;border-radius:1px 1px 0 0;margin:0 auto 6px;width:100%}
+.mo .bar.zero{background:var(--line);opacity:1}
+.mo .k{font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo .v{font-family:var(--mono);font-size:10px;color:var(--ink-dim);display:block}
+.strip-cap{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:10px}
+
+/* ============ timeline ============ */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid var(--line);margin-top:8px}
+.tl-item{padding:16px 18px 16px 0;border-right:1px solid var(--line-soft);position:relative;min-width:0}
+.tl-item:last-child{border-right:0}
+.tl-item::before{content:"";position:absolute;top:-4.5px;left:0;width:8px;height:8px;background:var(--teal);border-radius:50%}
+.tl-item.soon::before{background:var(--amber)}
+.tl-item.over::before{background:var(--rose)}
+.tl-date{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.03em}
+.tl-item h3{margin:5px 0 4px;font-size:13.5px;font-weight:600;line-height:1.35}
+.tl-item .prov{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
+
+/* ============ controls ============ */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink-dim);cursor:pointer;border-radius:2px}
+.chip:hover{border-color:var(--ink-dim)}
+.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff}
+select,input[type="search"]{font-family:var(--mono);font-size:11.5px;padding:6px 9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px}
+input[type="search"]{min-width:190px}
+.controls .count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+
+/* ============ tables ============ */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);overflow-x:auto;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);text-align:left;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tbody tr:hover td{background:var(--teal-soft)}
+td.date{font-family:var(--mono);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.item{min-width:270px}
+td.item .ttl{font-weight:500;line-height:1.4;display:block;font-size:14px}
+td.item .note{display:block;font-size:12px;color:var(--ink-faint);margin-top:4px;line-height:1.45}
+td.prov{font-family:var(--mono);font-size:11px;color:var(--ink-dim);min-width:165px}
+td.freq,td.owner{font-size:12px;color:var(--ink-dim);white-space:nowrap}
+td.sr{font-family:var(--mono);font-size:11px;color:var(--ink-dim);text-align:right;padding-right:8px;white-space:nowrap}
+td.tl-cell{font-size:13.5px;color:var(--ink-dim);line-height:1.5;min-width:210px}
+td.web{text-align:center;white-space:nowrap}
+.tick{width:26px;height:22px;border:1px solid var(--line);background:transparent;border-radius:2px;cursor:pointer;font-size:13px;line-height:1;color:var(--ink-faint);padding:0}
+.tick:hover{border-color:var(--ink-dim);background:transparent}
+.tick.on{background:transparent;border-color:var(--line);color:var(--sage);font-weight:700}
+td.web a{color:var(--teal);text-decoration:none}
+td.web a:hover{text-decoration:underline}
+.dotsep{color:var(--ink-faint);padding:0 2px}
+td.filed{font-family:var(--mono);font-size:11px;white-space:nowrap}
+.dash-date{font-family:var(--mono);font-size:11.5px;padding:3px 5px;border:1px solid var(--line-soft);background:transparent;color:var(--ink);border-radius:2px;width:126px}
+.dash-date:hover{border-color:var(--line);background:var(--bg)}
+.dash-date:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.dash-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+td.filed .by{display:block;font-size:10px;color:var(--ink-faint);font-family:var(--sans)}
+.month-row td{background:var(--surface-2);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);padding:7px 12px;border-bottom:1px solid var(--line)}
+tr.hidden{display:none}
+tr.is-filed td.item .ttl{color:var(--ink-dim)}
+
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:2.5px 6px;border-radius:2px;white-space:nowrap;display:inline-block}
+.r-Critical{background:var(--rose-soft);color:var(--rose)}
+.r-High{background:var(--amber-soft);color:var(--amber)}
+.r-Medium{background:var(--slate-soft);color:var(--slate)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;display:block;flex:0 0 7px}
+.st-filed{color:var(--sage);font-weight:500}.st-filed i{background:var(--sage)}
+.st-overdue{color:var(--rose);font-weight:500}.st-overdue i{background:var(--rose)}
+.st-soon{color:var(--amber);font-weight:500}.st-soon i{background:var(--amber)}
+.st-upcoming{color:var(--teal)}.st-upcoming i{background:var(--teal)}
+.st-later{color:var(--ink-faint)}.st-later i{background:transparent;border:1px solid var(--ink-faint)}
+.st-event{color:var(--ink-dim)}.st-event i{background:var(--btn)}
+.tag-fy28{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--rose);border:1px solid var(--rose);padding:1px 4px;border-radius:2px;margin-left:6px;vertical-align:1px}
+
+/* ============ record tab ============ */
+.rec-in{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rec-in input[type="date"]{font-family:var(--mono);font-size:11px;padding:5px 7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;width:132px}
+.rec-in input[type="text"]{font-family:var(--sans);font-size:12px;padding:5px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;width:100%;min-width:0;flex:1 1 100%}
+.rec-in .btn{padding:5px 9px;font-size:10.5px}
+.linkish{font-family:var(--mono);font-size:10.5px;color:var(--rose);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}
+
+/* ============ reminder tab ============ */
+.rem-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+@media(max-width:900px){.rem-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.card .sub{font-size:12px;color:var(--ink-dim);margin:0 0 14px;line-height:1.45}
+.queue{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line-soft)}
+.q{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start;min-width:0}
+.q .when{font-family:var(--mono);font-size:10.5px;white-space:nowrap;padding-top:2px;min-width:74px}
+.q .what{min-width:0}
+.q .what b{display:block;font-size:12.5px;font-weight:500;line-height:1.35}
+.q .what span{font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+.q-group{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);padding:12px 0 6px;border-top:1px solid var(--line);margin-top:6px}
+.q.over .when{color:var(--rose);font-weight:500}
+.q.soon .when{color:var(--amber);font-weight:500}
+.callout{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--amber-soft);padding:13px 16px;font-size:12.5px;color:var(--ink);line-height:1.5;margin-top:16px}
+.callout b{font-weight:600}
+.mailbox{display:flex;flex-direction:column;gap:10px}
+.mailbox .row{display:flex;gap:8px;flex-wrap:wrap}
+textarea#digest{width:100%;min-height:190px;font-family:var(--mono);font-size:11px;line-height:1.5;padding:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;resize:vertical}
+.stat-line{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:10px}
+
+/* ============ team ============ */
+.member{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.member .av{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:600}
+.member .who{min-width:0;flex:1 1 180px}
+.member .who b{display:block;font-size:13px;font-weight:500}
+.member .who span{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}
+.role{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line);color:var(--ink-dim);border-radius:2px}
+
+/* ============ resources ============ */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.res-card{background:var(--surface);border:1px solid var(--line);padding:17px 19px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.res-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.res-card h3{margin:0;font-size:14px;font-weight:600}
+.res-card .org{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.res-card p{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.5}
+.res-card .path{font-family:var(--mono);font-size:10.5px;color:var(--ink);background:var(--surface-2);padding:6px 9px;border-radius:2px;line-height:1.45}
+.res-card .go{margin-top:auto;padding-top:4px}
+.res-card .go a{font-family:var(--mono);font-size:11px;letter-spacing:.05em}
+
+/* ============ matrix / profile / notes ============ */
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.mcard{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.mcard h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.mcard .prov{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em}
+.mcard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:12px 0 0;font-size:12.5px}
+.mcard dt{color:var(--ink-faint);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;align-self:center}
+.mcard dd{margin:0}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border:1px solid var(--line);background:var(--surface)}
+.pcell{padding:16px 18px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);min-width:0}
+.pcell .k{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint)}
+.pcell .v{font-size:13.5px;margin-top:5px;line-height:1.45;overflow-wrap:break-word}
+.pcell .v small{display:block;font-size:11.5px;color:var(--ink-dim);margin-top:3px}
+.notes{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--amber);padding:18px 22px}
+.notes h3{margin:0 0 10px;font-size:13px;font-weight:600;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.notes ol{margin:0;padding-left:20px;font-size:12.5px;color:var(--ink-dim);line-height:1.6}
+.notes li{margin-bottom:6px}
+.notes li b{color:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--ink-dim)}
+footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-faint);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+
+/* ============ edit mode / modal ============ */
+.col-acts{display:none}
+body.editing .col-acts{display:table-cell}
+.row-act{font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:3px 7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-dim);cursor:pointer;border-radius:2px;margin:0 4px 4px 0;white-space:nowrap}
+.row-act:hover{border-color:var(--teal);color:var(--teal)}
+.row-act.del:hover{border-color:var(--rose);color:var(--rose)}
+.tag-custom,.tag-edited{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:1px 4px;border-radius:2px;margin-left:6px;vertical-align:1px}
+.tag-custom{color:var(--teal);border:1px solid var(--teal)}
+.tag-edited{color:var(--amber);border:1px solid var(--amber)}
+.modal{position:fixed;inset:0;background:rgba(10,20,32,.5);display:flex;align-items:center;justify-content:center;z-index:300;padding:20px}
+.modal[hidden]{display:none}
+.modal-card{background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);max-width:660px;width:100%;padding:22px 24px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:15px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.modal-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-actions .err{margin:0;flex:1 1 160px}
+
+
+/* ============ logo lockup ============ */
+.brand-mark{
+  width:44px;height:44px;flex:0 0 44px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.08em;
+  position:relative;border-radius:2px;
+}
+.brand-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.brand-mark.lg{width:56px;height:56px;flex:0 0 56px;font-size:16px}
+.brand-word{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.identity{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 20px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--surface-2);font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.03em}
+.identity b{color:var(--ink);font-weight:500}
+.identity span{white-space:nowrap}
+/* ============ next-date line (small, unhighlighted) ============ */
+.topline{padding:18px 0 2px}
+.nextline{margin:0;font-size:13.5px;color:var(--ink-dim);line-height:1.55}
+.nextline b{color:var(--ink);font-weight:600}
+.nextline .sep{color:var(--ink-faint);padding:0 6px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:760px){.kpi-row{grid-template-columns:1fr 1fr}}
+.kpi-row .kpi{padding:12px 14px}
+.kpi-row .kpi .n{font-size:21px}
+.kpi-row .kpi .l{font-size:11px}
+/* ============ circular link list ============ */
+.linklist{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.linkrow{display:grid;grid-template-columns:230px 1fr 230px 78px;gap:14px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-soft);color:inherit;text-decoration:none}
+.linkrow:last-child{border-bottom:0}
+.linkrow:hover{background:var(--teal-soft);text-decoration:none}
+.linkrow .lk{font-weight:600;font-size:13.5px}
+.linkrow .ld{font-size:12.5px;color:var(--ink-dim);line-height:1.45}
+.linkrow .lp{font-family:var(--mono);font-size:10px;color:var(--ink-faint);line-height:1.45}
+.linkrow .la{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-align:right;white-space:nowrap}
+@media(max-width:900px){.linkrow{grid-template-columns:1fr;gap:4px}.linkrow .la{text-align:left}}
+
+/* ============ settings panels ============ */
+.logo-preview{border:1px solid var(--line);background:#fff;padding:12px;display:flex;align-items:center;justify-content:center;min-height:96px;border-radius:2px}
+.logo-preview img{max-height:74px;max-width:100%;display:block}
+.checks{display:flex;flex-direction:column;gap:9px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink);cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--btn)}
+pre.code{background:var(--surface-2);border:1px solid var(--line);padding:14px;font-family:var(--mono);font-size:11px;line-height:1.5;overflow:auto;max-height:340px;white-space:pre;border-radius:2px;margin:12px 0 0}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";color:var(--brand);font-family:var(--mono)}
+details[open] summary::before{content:"\2212 "}
+
+/* ============ equity compliance header ============ */
+.freq-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.freq-chip{display:inline-flex;align-items:center;gap:9px;padding:6px 7px 6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-family:var(--sans);color:inherit;transition:border-color .15s,background .15s}
+.freq-chip:hover{border-color:var(--ink-dim)}
+.freq-chip .fl{font-size:12.5px;color:var(--ink-dim);white-space:nowrap;line-height:1}
+.freq-chip .fn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--surface-2);font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink);line-height:1}
+.freq-chip[aria-pressed="true"]{border-color:var(--brand);background:var(--teal-soft)}
+.freq-chip[aria-pressed="true"] .fl{color:var(--ink)}
+.freq-chip[aria-pressed="true"] .fn{background:var(--btn);color:#fff}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:980px){.kpi-grid{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto;padding-bottom:6px}}
+.eq-kpi{border:1px solid var(--line);background:var(--surface);padding:10px 11px;min-width:0;overflow:hidden}
+.eq-kpi .t{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq-kpi .n{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.05;margin:5px 0 2px}
+.eq-kpi .s{font-size:10px;color:var(--ink-dim);line-height:1.3}
+.eq-kpi.warn .n{color:var(--rose)}
+.eq-kpi.ok .n{color:var(--sage)}
+.eq-kpi.today .n{color:var(--amber)}
+.qstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+@media(max-width:860px){.qstrip{grid-template-columns:1fr 1fr}}
+.qbtn{border:1px solid var(--line);background:var(--surface);padding:9px 12px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--sans);color:inherit}
+.qbtn:hover{background:var(--surface-2)}
+.qbtn .ql{font-size:11.5px;color:var(--ink-dim);line-height:1.3}
+.qbtn .qn{font-family:var(--mono);font-size:15px;font-weight:700}
+.qbtn[aria-pressed="true"]{border-color:var(--brand);background:var(--teal-soft)}
+.qbtn[aria-pressed="true"] .qn{color:var(--btn)}
+.eq-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px}
+.eq-head .freq-row{margin:0}
+.eq-title{font-size:19px;font-weight:700;margin:0;letter-spacing:.06em;text-transform:uppercase}
+.eq-note{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink-faint);margin:8px 0 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eq-note button{font-family:var(--mono);font-size:10px;letter-spacing:.04em;background:none;border:0;color:var(--teal);cursor:pointer;padding:0;text-decoration:underline}
+.card.compact{padding:12px 15px}
+.card.compact h3{font-size:13px;margin-bottom:2px}
+.card.compact .sub{font-size:11.5px;margin-bottom:10px;line-height:1.4}
+.card.compact .queue .member{padding:7px 0}
+.card.compact .field{margin-bottom:9px}
+.card.compact .field label{font-size:9.5px;margin-bottom:4px}
+.card.compact .field input{font-size:13px;padding:7px 9px}
+/* settings popup */
+.settings-card{max-width:1020px;padding:20px 24px}
+.settings-card .panel{margin:0}
+.settings-card section{margin-top:18px}
+.settings-card section:first-child{margin-top:4px}
+.meet-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-dim);margin-bottom:12px}
+.meet-bar b{color:var(--ink);font-weight:700}
+.meet-bar .warn{color:var(--rose);font-weight:700}
+.meet-date{font-family:var(--mono);font-size:11.5px;padding:3px 5px;border:1px solid var(--line-soft);background:transparent;color:var(--ink);border-radius:2px;width:126px}
+.meet-date:hover{border-color:var(--line);background:var(--bg)}
+.meet-date:focus{outline:2px solid var(--brand);outline-offset:-1px}
+
+/* ============ table to match the reference ============ */
+.month-row td{background:#f3f2ef;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);padding:11px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+tbody td{padding:14px 12px}
+td.date{line-height:1.35}
+.due-sub{display:block;font-family:var(--sans);font-size:10.5px;margin-top:3px;letter-spacing:0}
+.due-sub.over{color:var(--rose)}
+.due-sub.late{color:var(--amber)}
+.due-sub.soon{color:var(--amber)}
+.pill2{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;line-height:1.6;white-space:nowrap}
+.pill2 .pi{font-size:10px;line-height:1}
+.pill2.p-done{background:#e9f4ec;color:#2f6b3a}
+.pill2.p-over{background:#fceceb;color:#b3161c}
+.pill2.p-pend{background:#f2f1ef;color:#5c5c5c}
+.pill2.p-ev{background:#f2f1ef;color:#5c5c5c}
+td.web{text-align:center}
+.webchk{width:15px;height:15px;accent-color:#2f6b3a;cursor:pointer;margin:0}
+/* action bar */
+.actionbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.ab-in{max-width:1240px;margin:0 auto;padding:9px 26px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ab-left,.ab-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ab-sel{font-family:var(--sans);font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);min-width:170px}
+.ab-in .btn{font-size:11px;padding:7px 13px}
+
+.report-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-family:var(--sans);color:inherit;transition:border-color .15s}
+.report-btn:hover{border-color:var(--ink-dim)}
+.report-btn .rb-k{font-size:12.5px;color:var(--ink-dim)}
+.report-btn .rb-v{font-size:13px;font-weight:600;color:var(--ink)}
+.report-btn .rb-c{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 7px;border-radius:999px;background:var(--btn);color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.report-btn .rb-a{color:var(--ink-faint);font-size:11px}
+.report-card{max-width:440px}
+.report-list{border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.report-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line-soft);background:var(--surface);cursor:pointer;font-family:var(--sans);color:inherit;text-align:left}
+.report-opt:last-child{border-bottom:0}
+.report-opt:hover{background:var(--surface-2)}
+.report-opt .ro-l{font-size:13.5px}
+.report-opt .ro-n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-dim)}
+.report-opt.on{background:var(--teal-soft)}
+.report-opt.on .ro-l{font-weight:600}
+.report-opt.on .ro-n{color:var(--btn)}
+
+.freq-row{display:flex;gap:8px;flex-wrap:wrap}
+.pop-btn{width:34px;height:34px;border-radius:50%;border:0;background:var(--btn);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px -2px rgba(192,27,34,.55);transition:transform .12s,background .15s}
+.pop-btn:hover{background:#8e1216;transform:translateY(-1px)}
+.pop-btn .pb-i{font-size:11px;line-height:1}
+.tot-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px;font-size:13px;color:var(--ink-dim)}
+.tot-head b{font-family:var(--mono);font-size:26px;color:var(--ink)}
+.tot-sub{margin:0 0 4px;font-size:12px;color:var(--ink-dim);line-height:1.45}
+.tot-group{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.tot-row{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line-soft);font-size:13px}
+.tot-row .tn{font-family:var(--mono);font-weight:700}
+
+.summary-card{max-width:760px}
+.sum-wrap{display:flex;border:1px solid var(--line);border-radius:2px;min-height:300px}
+.sum-rail{display:flex;flex-direction:column;min-width:186px;border-right:1px solid var(--line);background:var(--surface-2)}
+.sum-tab{padding:13px 15px;border:0;border-bottom:1px solid var(--line-soft);background:none;cursor:pointer;font-family:var(--sans);font-size:13px;color:var(--ink-dim);text-align:left}
+.sum-tab:last-child{border-bottom:0}
+.sum-tab:hover{color:var(--ink)}
+.sum-tab.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--brand)}
+.sum-body{flex:1 1 auto;min-width:0;padding:16px 18px}
+.sum-pane{display:none}
+.sum-pane.on{display:block}
+.sum-lede{margin:0 0 12px;font-size:12.5px;color:var(--ink-dim);line-height:1.45}
+@media(max-width:700px){
+  .sum-wrap{flex-direction:column}
+  .sum-rail{flex-direction:row;min-width:0;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .sum-tab{border-bottom:0;border-right:1px solid var(--line-soft);white-space:nowrap}
+  .sum-tab.on{box-shadow:inset 0 -3px 0 var(--brand)}
+}
+
+.subtabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:22px 0 0}
+.subtab{padding:10px 16px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink-dim)}
+.subtab:hover{color:var(--ink)}
+.subtab.on{color:var(--btn);border-bottom-color:var(--brand);font-weight:600}
+.subpanel{display:none}
+.subpanel.on{display:block}
+.subpanel section:first-of-type{margin-top:22px}
+#impText{width:100%;min-height:120px;font-family:var(--mono);font-size:12px;line-height:1.55;padding:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;resize:vertical}
+.imp-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;align-items:baseline}
+.imp-row .id{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.imp-row .isub{color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis}
+.imp-row .im{font-weight:500}
+.imp-row .im small{display:block;font-weight:400;color:var(--ink-faint);font-size:11px}
+.imp-row.no{color:var(--rose)}
+.imp-row.no .im{color:var(--rose);font-weight:400}
+
+/* ============ status strips, view tabs, chips, quarter row ============ */
+.statusbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:7px 2px;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--ink-dim)}
+.statusbar:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+.sb-r{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.sb-r .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+.sb-r .dot.ok{background:var(--sage)}
+.viewtabs{display:flex;gap:26px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin:16px 0 0}
+.vtab{padding:11px 2px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-family:var(--sans);font-size:14px;color:var(--ink-dim)}
+.vtab:hover{color:var(--ink)}
+.vtab.on{color:var(--btn);border-bottom-color:var(--brand);font-weight:600}
+.freq-row{display:flex;gap:8px;flex-wrap:wrap;margin:0;align-items:center}
+.fchip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-family:var(--sans);font-size:12.5px;color:var(--ink-dim)}
+.fchip:hover{border-color:var(--ink-dim)}
+.fchip .fn{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink)}
+.fchip.on{border-color:var(--brand);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--brand)}
+.fchip.on .fn{color:var(--btn)}
+.qrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.qlabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+.qrow .qstrip{flex:1 1 auto;margin:0}
+.qbtn .ql b{font-weight:600;color:var(--ink);margin-left:6px}
+.qbtn.on{background:var(--btn);border-color:var(--btn)}
+.qbtn.on .ql,.qbtn.on .ql b,.qbtn.on .qn{color:#fff}
+.tbl-card-head{background:var(--surface-2);border:1px solid var(--line);border-bottom:0;padding:12px 16px;font-weight:700;font-size:14.5px}
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--btn);color:#fff;font-family:var(--mono);font-size:11.5px;padding:11px 18px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  body{background:#fff}
+  .topbar,.tabs,.controls,.auth{display:none!important}
+  .panel{display:block!important}
+  .tbl-wrap{box-shadow:none}
+}
+@media(max-width:640px){
+  .wrap,.tb-in,.tabs-in{padding-left:16px;padding-right:16px}
+  .tb-codes{font-size:9.5px}
+  .hero-count b{font-size:48px}
+  .strip{grid-template-columns:repeat(6,1fr)}
+}
+
+/* ===== sans-serif, larger type ===== */
+:root{
+  --sans: 'Times New Roman', Times, Georgia, serif;
+  --mono: 'Times New Roman', Times, Georgia, serif;
+}
+body{font-family:'Times New Roman',Times,Georgia,serif;font-size:17px;line-height:1.55}
+.tb-name{font-size:24px}
+.tb-sub{font-size:12px;letter-spacing:.16em}
+.tb-codes{font-size:11.5px}
+.tab{font-size:13px}
+.btn{font-size:12.5px}
+.btn-sm{font-size:11.5px}
+.statusbar{font-size:13.5px}
+.sb-r{font-size:12px}
+.vtab{font-size:15.5px}
+.fchip{font-size:14px}
+.fchip .fn{font-size:13px}
+.eq-kpi .t{font-size:10px}
+.eq-kpi .n{font-size:26px}
+.eq-kpi .s{font-size:12px}
+.qlabel{font-size:10.5px}
+.qbtn .ql{font-size:13px}
+.qbtn .qn{font-size:17px}
+.chip{font-size:12px}
+select,input[type="search"]{font-size:12.5px}
+table{font-size:15.5px}
+thead th{font-size:12.5px}
+td.item .ttl{font-size:15.5px}
+td.item .note{font-size:13px}
+td.tl-cell{font-size:14.5px}
+td.date{font-size:13.5px}
+.month-row td{font-size:14px}
+.pill2{font-size:13px;padding:4px 12px}
+.dash-date,.meet-date{font-size:12.5px;width:138px}
+.tbl-card-head{font-size:16px}
+.sec-head h2{font-size:21px}
+.sec-head p{font-size:14px}
+.sec-num{font-size:12px}
+.notes ol{font-size:13.5px}
+.mcard h3{font-size:15px}
+.mcard dl{font-size:13.5px}
+.mcard .prov{font-size:11.5px}
+.pcell .v{font-size:14.5px}
+.pcell .k{font-size:11px}
+.linkrow .lk{font-size:14.5px}
+.linkrow .ld{font-size:13.5px}
+.linkrow .lp{font-size:11px}
+.card h3{font-size:15px}
+.card .sub{font-size:13px}
+.field label{font-size:11px}
+.field input,.field select{font-size:15px}
+.modal-head h3{font-size:16px}
+.sum-tab{font-size:14px}
+.tot-row{font-size:14px}
+.tot-group{font-size:10.5px}
+.report-opt .ro-l{font-size:14.5px}
+.member .who b{font-size:14px}
+.member .who span{font-size:11.5px}
+.q .what b{font-size:13.5px}
+.q .what span{font-size:11px}
+.q .when{font-size:11.5px}
+#digest{font-size:12px}
+#impText{font-size:13px}
+.imp-row{font-size:13.5px}
+.legend{font-size:12.5px}
+footer{font-size:11.5px}
+
+.qbtn .ql{line-height:1.35}
+.qbtn .ql b{white-space:nowrap}
+.qbtn{padding:9px 12px}
+.qrow .qstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+input[type="search"]{min-width:260px}
+.pill2{white-space:nowrap}
+td.web{width:70px}
+
+.statusbar{padding:5px 2px}
+.statusbar:first-of-type{margin-top:10px}
+.viewtabs{margin:12px 0 0}
+.vtab{padding:9px 2px}
+.eq-head{margin:0 0 8px}
+.freq-row{margin:12px 0 10px}
+.kpi-grid{margin-bottom:10px}
+.eq-kpi{padding:9px 12px}
+.eq-kpi .n{font-size:22px;margin:4px 0 1px}
+.eq-kpi .s{font-size:11.5px}
+.qrow{margin-bottom:10px}
+.qbtn{padding:7px 11px}
+.tbl-card-head{padding:10px 16px}
+
+.viewtabs{padding-bottom:6px}
+.viewtabs .freq-row{margin:0}
+.eq-kpi{padding:8px 12px}
+.eq-kpi .n{font-size:21px}
+</style>
+</head>
+<body>
+
+<!-- ================= APP ================= -->
+<div id="app">
+
+  <div class="topbar">
+    <div class="tb-in">
+      <img class="tb-logo" id="tbLogo" alt="Ganesh Housing Limited" src="data:image/png;base64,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4+H/uVyuKMGnNCq5tO/4u2cymaLkIhM8a7RoY1AvF2FjTE3xk8SjeyTksj6vvLKc7975XY466qh716x+qyxpGDZqVNE8l6sqfzgQCMi4gqzUNO/affAGB4K8N8etSCE19K6owPZ98p1dVNg2limbocMiSW4yBbXVPbooQr54STFjcihn/IxDPKzKIFlphIbJWTWejbi9r/QgmLfeeku3trZGwZjxZCbbtosQW2tdY8ZczkZnzDul4VvxLLp46Ff8noqKikgDNghtgh0sy4q8OPF+4mBMTBA7DEZaEIBtFeIiUezZ18x5559ffnKHDkHZDtpy8fERjiiclxteliUfA+V+i9o5oT+6ZcvWsumMhwzV/Ra1720hn8uQyWToVVMb1g4MLHRWARaWm0A5DtV1tWW7KEK+0jRB2H8GmwFj8zNQGl5vfot/mwVTSvU4+vSll14qG55v7HxxBLMsa238VPLS8cYRN95PvI94EGj87zjFj2/G+HvEETc+5nIFK+vr6+nTuxZLg/TD2DofjXIVG7d8wMO/eqgn9Rs46LKafo3ksNBJhyw5fMtHi4JGqRW2FthaILREFIryCC2xVMEdJ1R4v1AooXCUIqUUW1evhkzumh7PPFRoa27c8/Y6pBSkyZPWCl+6uCqFyLlYooLOvCKfcLAG9i3bxV9d241HpEgpaWpqYufOnQvM9ddff70omNS4+g6nfwPr168frLUWe/fuHdzS0iLq6uqKNoJt26xYsYKtW7detmfPnnE7duyYvmDBAgHFVNBQsTvuuIPdu3dP371792Cttdi8efMPTP9jxoyJMK2UCrquy7e//W12790jPnj/PcaNGxdG6FlAECAci+eefJYe0L/ffWNOmUVnMkE6lw+LRBYOgNGEUcYBoUIihEZaJvZPRZqyjB0YIzVYQUDK98lua4LVr916yBNbCrv2bt247DVspbBTCUTKJeflUZ6iwkkhtCTAIm0LGD28bBd/E1NLv379gO58jDfffPNec23JkiVAuID19fVFJxkdCsTlr7rC4SN1dXXbamtre4Te+75PfX391v79+99XX1//ttF0oTs4Ip7u6TgODQ0Ny02/pkp/XckhJ8bnazZO3JMydMRI8eV/+kpY40SBLSQy5/HB++vLvo/76Zlsr7JJVtZAh8L1bYS2UdLBsyBjafLmBEg0WoT1UvxCKDyEpwNJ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">
+      <div class="tb-brandtext">
+        <div class="tb-name" id="tbName">Ganesh Housing Limited</div>
+        <div class="tb-sub">Compliance Calendar</div>
+        <div class="tb-codes" id="tbCodes">BSE 526367 &nbsp;·&nbsp; NSE GANESHHOU &nbsp;·&nbsp; CIN L45200GJ1991PLC015817</div>
+        <div class="tb-codes" id="tbAddr">Ganesh Corporate House, 100 ft Hebatpur-Thaltej Road, Ahmedabad 380054</div>
+      </div>
+      <div class="tb-right"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tabs-in" id="tabBar">
+      <button class="tab" data-tab="dash" aria-selected="true">Calendar</button>
+      <button class="tab" data-tab="record" aria-selected="false">Record filing</button>
+      <button class="tab" data-tab="ca" aria-selected="false">Companies Act 2013</button>
+      <button class="tab" data-tab="meet" aria-selected="false">Meetings</button>
+      <button class="tab" data-tab="profile" aria-selected="false">Applicability</button>
+      <button class="tab" data-tab="remind" aria-selected="false">Reminders<span class="pill" id="pillRem">0</span></button>
+      <button class="tab" data-tab="team" aria-selected="false">Team</button>
+      <button class="tab" data-tab="company" aria-selected="false">Company</button>
+      <button class="tab" data-tab="email" aria-selected="false">Email reminders</button>
+      <button class="tab" data-tab="backup" aria-selected="false">Backup</button>
+      <button class="tab" data-tab="res" aria-selected="false">Circulars</button>
+    </div>
+  </div>
+
+  <div class="actionbar">
+    <div class="ab-in">
+      <div class="ab-left">
+        <select class="ab-sel" id="abCompany"></select>
+        <select class="ab-sel" id="abFy">
+          <option value="fy27" selected>FY 2026-27</option>
+          <option value="fy28">FY 2027-28</option>
+        </select>
+      </div>
+      <div class="ab-right">
+        <button class="btn btn-sm" data-open="company">Company details</button>
+        <button class="btn btn-sm" data-open="backup">Backup</button>
+        <button class="btn btn-sm" data-open="backup" id="abRestore">Restore</button>
+        <button class="btn btn-sm" data-open="email">Email reminders</button>
+        <button class="btn btn-sm btn-primary" id="abExport">Export Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <div class="panel active" id="panel-dash">
+      <div class="statusbar">
+        <div class="sb-l">Register last updated: <span id="sbUpdated">—</span></div>
+        <div class="sb-r"><span class="dot ok"></span>Live</div>
+      </div>
+
+      <div class="viewtabs">
+        <span class="vtab on">Equity Compliances</span>
+        <div class="freq-row" id="freqRow"></div>
+      </div>
+
+      <div id="viewEquity">
+        <div class="kpi-grid" id="eqKpis"></div>
+        <div class="qrow">
+          <span class="qlabel">Quarter</span>
+          <div class="qstrip" id="qStrip"></div>
+        </div>
+        <div class="eq-note" id="eqNote"></div>
+
+        <div class="tbl-card-head" id="tblHead">All quarters — FY 2026-27</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:66px">Sr No</th>
+              <th>Compliance Item</th>
+              <th style="width:250px">Timeline</th>
+              <th style="width:118px">Due Date</th>
+              <th style="width:150px">Submission Date</th>
+              <th style="width:86px">Website</th>
+              <th style="width:140px">Status</th>
+              <th class="col-acts" style="width:120px">Actions</th>
+            </tr></thead>
+            <tbody id="mainBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+
+
+
+      </div>
+
+      <div class="statusbar" style="margin-top:22px">
+        <div class="sb-l">Local copy — the register is stored in this browser. Use Backup to carry it elsewhere.</div>
+        <div class="sb-r"><span class="dot"></span>Local only</div>
+      </div>
+
+    </div>
+
+    <!-- ---------- RECORD FILING ---------- -->
+    <div class="panel" id="panel-meet">
+      <section style="margin-top:22px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Meeting calendar</h2><p>Enter the date each board and committee meeting was actually held. Until a date goes in, that meeting stays in the reminder queue and in the morning email.</p></div>
+        <div class="rule"></div>
+        <div class="meet-bar" id="meetBar"></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:290px">Body and quorum</th>
+              <th style="width:170px">Requirement</th>
+              <th style="width:120px">Window closes</th>
+              <th style="width:160px">Meeting date</th>
+              <th style="width:150px">Status</th>
+            </tr></thead>
+            <tbody id="meetBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+                <div style="height:26px"></div>
+        <div class="sec-head"><span class="sec-num">B</span><h2>Governance body cadence</h2><p>Minimum meeting frequency and gap caps the calendar must satisfy each year.</p></div>
+        <div class="rule"></div>
+        <div class="matrix">
+          <div class="mcard"><h3>Board of Directors</h3><div class="prov">Sec 173, 174 · Reg 17(2), 17(2A) · SS-1</div><dl>
+            <dt>Quorum</dt><dd>Sec 174: one-third of total strength or two directors, whichever is higher. LODR Reg 17(2A), for top 2000 listed entities: one-third or three directors, whichever is higher, including at least one independent director. Attendance by video conference counts.</dd>
+            <dt>Minimum</dt><dd>4 meetings a year, one per quarter</dd>
+            <dt>Gap cap</dt><dd>Not more than 120 days between two meetings</dd>
+            <dt>Notice</dt><dd>7 days (SS-1); 2 working days to exchanges if a Reg 29 item</dd>
+            <dt>Minutes</dt><dd>Within 30 days of the meeting (SS-1)</dd></dl></div>
+          <div class="mcard"><h3>Audit Committee</h3><div class="prov">Sec 177 · Reg 18(2)</div><dl>
+            <dt>Quorum</dt><dd>Reg 18(2)(b): two members or one-third of the committee, whichever is greater, with at least two independent directors present. The Act leaves quorum to the board; the LODR standard governs.</dd>
+            <dt>Minimum</dt><dd>4 meetings a year</dd>
+            <dt>Gap cap</dt><dd>Not more than 120 days</dd>
+            <dt>Quorum</dt><dd>Two members, both independent</dd>
+            <dt>Also</dt><dd>Reviews quarterly results; approves related party transactions</dd></dl></div>
+          <div class="mcard"><h3>Nomination &amp; Remuneration Committee</h3><div class="prov">Sec 178 · Reg 19(3A)</div><dl>
+            <dt>Quorum</dt><dd>Not prescribed by either the Act or the LODR. Follow the Articles or the board's practice — two members with the independent chair present is the norm.</dd>
+            <dt>Minimum</dt><dd>At least once a year</dd>
+            <dt>Also</dt><dd>Board evaluation, ID re-appointment, remuneration policy</dd></dl></div>
+          <div class="mcard"><h3>Stakeholders Relationship Committee</h3><div class="prov">Sec 178 · Reg 20(2A)</div><dl>
+            <dt>Quorum</dt><dd>Not prescribed. The chair must be a non-executive director (Reg 20(3)); two members is the usual working quorum.</dd>
+            <dt>Minimum</dt><dd>At least once a year</dd>
+            <dt>Also</dt><dd>Investor grievances feed the quarterly Reg 13(3) filing</dd></dl></div>
+          <div class="mcard"><h3>Risk Management Committee</h3><div class="prov">Reg 21(3A), 21(3B) — top 1000 listed</div><dl>
+            <dt>Quorum</dt><dd>Reg 21(3B): two members or one-third of the committee, whichever is higher, including at least one director of the board in attendance.</dd>
+            <dt>Minimum</dt><dd>Twice a year</dd>
+            <dt>Gap cap</dt><dd>Not more than 180 days</dd>
+            <dt>Also</dt><dd>Risk management plan review; cyber security reporting</dd></dl></div>
+          <div class="mcard"><h3>Independent Directors</h3><div class="prov">Reg 25(3) · Sch IV</div><dl>
+            <dt>Quorum</dt><dd>The meeting is of independent directors alone; no separate quorum is prescribed, so all of them should be present.</dd>
+            <dt>Minimum</dt><dd>One separate meeting a year, without non-IDs</dd>
+            <dt>Also</dt><dd>Annual performance evaluation; formal letter of appointment</dd></dl></div>
+          <div class="mcard"><h3>CSR Committee</h3><div class="prov">Sec 135</div><dl>
+            <dt>Quorum</dt><dd>Not prescribed. The committee has two or more directors, at least one of them independent (Sec 135(3)); the CSR Rules require the annual action plan to be placed before it.</dd>
+            <dt>Minimum</dt><dd>At least once a year; quarterly review is the norm</dd>
+            <dt>Also</dt><dd>2% of average net profit of the preceding three years to be spent</dd></dl></div>
+          <div class="mcard"><h3>General Meeting</h3><div class="prov">Sec 96, 101, 103 · Reg 36 · SS-2</div><dl>
+            <dt>Quorum</dt><dd>Sec 103(1)(a): 30 members present in person — the company has more than 5,000 members. For an AGM on video conference, participation through VC counts.</dd>
+            <dt>AGM</dt><dd>Within 6 months of FY end, and by 30 September 2027</dd>
+            <dt>Notice</dt><dd>21 clear days; annual report dispatched with it</dd>
+            <dt>Minutes</dt><dd>Within 30 days of the meeting (SS-2)</dd></dl></div>
+        </div>
+      </section>
+
+      <section>
+              </section>
+    </div>
+
+    <div class="panel" id="panel-profile">
+      <section style="margin-top:22px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Applicability profile</h2><p>Why these obligations attach to this company — check before adding or dropping an item.</p></div>
+        <div class="rule"></div>
+        <div class="profile">
+          <div class="pcell"><div class="k">Listing</div><div class="v">BSE 526367 · NSE GANESHHOU<small>Equity shares, face value ₹10. Listed since 1994 (BSE) and 2007 (NSE).</small></div></div>
+          <div class="pcell"><div class="k">CIN</div><div class="v">L45200GJ1991PLC015817<small>Registered office: Ganesh Corporate House, 100 ft Hebatpur-Thaltej Road, Ahmedabad 380054.</small></div></div>
+          <div class="pcell"><div class="k">Market capitalisation</div><div class="v">≈ ₹5,400 crore<small>Small-cap band. Classification follows the AMFI half-yearly list — refresh in January and July.</small></div></div>
+          <div class="pcell"><div class="k">Top-1000 obligations</div><div class="v">Applicable<small>BRSR, Risk Management Committee, dividend distribution policy and secretarial audit all follow from this.</small></div></div>
+          <div class="pcell"><div class="k">Secretarial audit</div><div class="v">Applicable — Form MR-3<small>Sec 204 read with Reg 24A(1); annual secretarial compliance report under Reg 24A(2).</small></div></div>
+          <div class="pcell"><div class="k">Business</div><div class="v">Real estate development, Ahmedabad<small>GujRERA, Ind AS 115 and project-level audits sit outside this calendar.</small></div></div>
+          <div class="pcell"><div class="k">AGM cycle</div><div class="v">35th AGM held 11 September 2026<small>FY 2025-26 accounts adopted; AOC-4 and MGT-7 fell due 11 October and 10 November 2026.</small></div></div>
+        </div>
+      </section>
+
+      <section>
+              </section>
+    </div>
+
+    <div class="panel" id="panel-ca">
+      <div class="statusbar" style="border-top:1px solid var(--line);margin-top:16px">
+        <div class="sb-l">Companies Act 2013 filings — ROC forms, meetings and annual returns, kept out of the SEBI calendar.</div>
+        <div class="sb-r"><span class="dot ok"></span>Live</div>
+      </div>
+      <div class="tbl-card-head" style="margin-top:18px">Companies Act filings — FY 2026-27 and FY 2027-28</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:66px">Sr No</th>
+            <th>Compliance Item</th>
+            <th style="width:250px">Timeline</th>
+            <th style="width:118px">Due Date</th>
+            <th style="width:150px">Submission Date</th>
+            <th style="width:86px">Website</th>
+            <th style="width:140px">Status</th>
+            <th class="col-acts" style="width:120px">Actions</th>
+          </tr></thead>
+          <tbody id="caBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tbl-card-head" style="margin-top:26px">Event-based Companies Act obligations</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:66px">Sr No</th>
+            <th>Compliance Item</th>
+            <th style="width:250px">Timeline</th>
+            <th style="width:118px">Due Date</th>
+            <th style="width:150px">Submission Date</th>
+            <th style="width:86px">Website</th>
+            <th style="width:140px">Status</th>
+            <th class="col-acts" style="width:120px">Actions</th>
+          </tr></thead>
+          <tbody id="caEventBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-record">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Record a filing</h2><p>Enter the date the compliance was actually completed. The item then stops counting as pending and drops out of the reminder queue.</p></div>
+        <div class="rule"></div>
+        <div class="controls">
+          <div class="chips" id="recChips">
+            <button class="chip" data-f="pending" aria-pressed="true">Pending</button>
+            <button class="chip" data-f="overdue" aria-pressed="false">Overdue</button>
+            <button class="chip" data-f="filed" aria-pressed="false">Filed</button>
+            <button class="chip" data-f="all" aria-pressed="false">All</button>
+          </div>
+          <input type="search" id="recSearch" placeholder="Find an obligation…">
+          <button class="btn btn-sm" id="csvBtn">Export CSV</button>
+          <span class="count" id="recCount"></span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:108px">Due date</th>
+              <th>Obligation</th>
+              <th style="width:168px">Provision</th>
+              <th style="width:120px">Status</th>
+              <th style="width:300px">Compliance completed on</th>
+              <th style="width:118px"></th>
+            </tr></thead>
+            <tbody id="recBody"></tbody>
+          </table>
+        </div>
+        <div class="callout"><b>Who can record:</b> anyone using this file. The date, reference number and the name in the “Working as” box are saved in this browser, and appear on the calendar and in the reminder digest.</div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">B</span><h2>Filing log</h2><p>Everything recorded, newest first — the audit trail for this calendar.</p></div>
+        <div class="rule"></div>
+        <div class="card"><div class="queue" id="logList"></div></div>
+      </section>
+      <section>
+        <div class="sec-head"><span class="sec-num">C</span><h2>Import submission dates</h2><p>Both exchanges publish the list behind JavaScript, so copy the rows from the announcements page and paste them here — one filing per line, with the date and the subject. The calendar matches each line to the nearest compliance.</p></div>
+        <div class="rule"></div>
+        <div class="card">
+          <textarea id="impText" spellcheck="false" placeholder="21/07/2026   Shareholding Pattern for the quarter ended 30.06.2026
+12/08/2026   Financial Results for the quarter ended 30 June 2026
+11/10/2026   AOC-4 Financial Statements for FY 2025-26"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-sm" id="impPreview">Parse and preview</button>
+            <button class="btn btn-primary btn-sm" id="impApply">Apply the matched dates</button>
+            <span class="stat-line" id="impStat"></span>
+          </div>
+          <div id="impOut" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ---------- REMINDERS ---------- -->
+    <div class="panel" id="panel-remind">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Reminder queue</h2><p>Unfiled items at or inside the lead window. Nothing drops off this list until a filing date is recorded.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card">
+            <h3>Pending — needs a filing date</h3>
+            <p class="sub" id="queueSub">—</p>
+            <div class="queue" id="queueList"></div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Reminder settings</h3>
+              <p class="sub">Applied to everyone in this workspace.</p>
+              <div class="field"><label>Start reminding this many days before the due date</label><input type="number" id="leadDays" min="1" max="90" value="7"></div>
+              <div class="field"><label>Extra recipients (comma separated, optional)</label><input type="text" id="extraMail" placeholder="md@ganeshhousing.com, audit@…"></div>
+              <div class="field"><label>Include items with no fixed date</label>
+                <select id="incEvent"><option value="no">No — dated items only</option><option value="yes">Yes — event-based too</option></select>
+              </div>
+              <button class="btn btn-primary btn-sm" id="savePrefs">Save settings</button>
+            </div>
+            <div class="callout" style="margin-top:14px"><b>How the email works:</b> a page opened from a file cannot send mail by itself. The button below opens your mail client with the digest already written and addressed to the team; the calendar file makes the same reminders fire daily from Outlook or Google Calendar until the due date. For unattended sending, this needs a server or a scheduled script — say the word and I will build that version.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">B</span><h2>Send the digest</h2><p>One message listing every unfiled item, oldest overdue first.</p></div>
+        <div class="rule"></div>
+        <div class="card mailbox">
+          <div class="row">
+            <button class="btn btn-primary btn-sm" id="mailBtn">Open in mail client</button>
+            <button class="btn btn-sm" id="copyBtn">Copy digest</button>
+            <button class="btn btn-sm" id="icsBtn">Download calendar reminders (.ics)</button>
+            <button class="btn btn-sm" id="markBtn">Stamp as sent today</button>
+          </div>
+          <textarea id="digest" readonly></textarea>
+          <div class="stat-line" id="sentLine">No reminder sent yet.</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ---------- TEAM ---------- -->
+    <div class="panel" id="panel-team">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Team</h2><p>Names kept here feed the “Working as” box in the top bar and the reminder recipients. A filing records whoever is selected at the time.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card"><div class="queue" id="memberList"></div></div>
+          <div class="card">
+            <h3>Add a team member</h3>
+            <p class="sub">Name for attribution, email for the reminder digest.</p>
+            <div class="field"><label>Full name</label><input type="text" id="nuName" placeholder="Jasmin Jani"></div>
+            <div class="field"><label>Email</label><input type="text" id="nuEmail" placeholder="name@ganeshhousing.com"></div>
+            <button class="btn btn-primary btn-sm" id="addUserBtn">Add member</button>
+            <p class="err" id="nuErr"></p>
+          </div>
+        </div>
+        <div class="callout"><b>No sign-in, by design.</b> The file opens straight into the calendar. Names, filing dates and reminder settings live in this browser only, so anyone who opens the file on this machine can read and change them. Keep it on a controlled machine or a shared drive if that matters to you.</div>
+      </section>
+    </div>
+
+    <!-- ---------- RESOURCES ---------- -->
+
+
+    <div class="panel" id="panel-company">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Company details</h2><p>These appear at the top of the calendar. Change them to use this file for another company.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card">
+            <h3>Identity</h3>
+            <p class="sub">Shown in the header of every page, the browser title and the reminder email.</p>
+            <div class="field"><label>Company name</label><input type="text" id="coName" placeholder="Ganesh Housing Limited"></div>
+            <div class="grid2">
+              <div class="field"><label>NSE symbol</label><input type="text" id="coNse" placeholder="GANESHHOU"></div>
+              <div class="field"><label>BSE code</label><input type="text" id="coBse" placeholder="526367"></div>
+            </div>
+            <div class="field"><label>CIN</label><input type="text" id="coCin" placeholder="L45200GJ1991PLC015817"></div>
+            <div class="field"><label>Registered office</label><input type="text" id="coAddr" placeholder="Street, city, PIN"></div>
+            <div class="field"><label>BSE page link</label><input type="text" id="coBseUrl" placeholder="https://www.bseindia.com/stock-share-price/…"></div>
+            <div class="field"><label>NSE page link</label><input type="text" id="coNseUrl" placeholder="https://www.nseindia.com/get-quotes/equity?symbol=…"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn btn-primary btn-sm" id="coSave">Save</button>
+              <button class="btn btn-sm" id="coCancel">Cancel</button>
+              <span class="stat-line" id="coStamp"></span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Logo</h3>
+            <p class="sub">PNG, JPG or SVG. Sits at the top left of every page — use a wide lockup for best results.</p>
+            <div class="logo-preview"><img id="coLogoImg" alt="Company logo"></div>
+            <input type="file" id="coLogoFile" accept="image/*" style="margin-top:12px;font-size:12px;width:100%">
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn btn-sm" id="coLogoReset">Restore default logo</button>
+            </div>
+            <p class="err" id="coErr"></p>
+          </div>
+        </div>
+        <div class="callout"><b>Using this file for another company:</b> change the name, symbols and CIN here, upload that company's logo, then open Backup and clear the filing register so the old company's dates do not travel with it. The statutory calendar itself carries over — only the identity and the recorded filings are company-specific.</div>
+      </section>
+    </div>
+
+    <div class="panel" id="panel-email">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Email reminders</h2><p>One email each morning at the time set below, listing what is still pending, to everyone on the list. Sending is done by the reminder script already linked to this calendar.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card" style="grid-column:1 / -1">
+            <h3>Schedule</h3>
+            <p class="sub">The Apps Script trigger runs daily at the time below, India time.</p>
+            <div class="grid2">
+              <div class="field"><label>Send at — hour</label><select id="emHour"></select></div>
+              <div class="field"><label>minutes past</label><select id="emMin"><option value="0">:00</option><option value="30">:30</option></select></div>
+            </div>
+            <div class="field"><label>Send reminders to — primary</label><input type="text" id="emPrimary" placeholder="compliance@company.com"></div>
+            <div class="field"><label>Send reminders to — secondary</label><input type="text" id="emSecondary" placeholder="cs@company.com"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">B</span><h2>People who receive the reminder</h2><p>Add or remove a person here and it applies to the next email.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card compact"><div class="queue" id="emPeople"></div></div>
+          <div class="card compact">
+            <h3>Add a recipient</h3>
+            <p class="sub">Any email address — a colleague, an auditor, an external secretarial firm.</p>
+            <div class="field"><label>Email</label><input type="text" id="emNew" placeholder="name@company.com"></div>
+            <button class="btn btn-primary btn-sm" id="emAdd">Add</button>
+            <p class="err" id="emErr"></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">C</span><h2>What goes in the email</h2><p>Every date you enter in the calendar is sent to your script automatically — nothing to copy across.</p></div>
+        <div class="rule"></div>
+        <div class="card">
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="incEquity"> Equity — SEBI LODR, PIT and SAST filings</label>
+            <label class="chk"><input type="checkbox" id="incCa"> Companies Act 2013 filings</label>
+            <label class="chk"><input type="checkbox" id="incEvent"> Event-based and continuous obligations</label>
+            <label class="chk"><input type="checkbox" id="incFiled"> Already-filed items, marked done</label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="emSaveAll">Save settings</button>
+            <button class="btn btn-sm" id="emSendNow">Send the email now</button>
+            <span class="stat-line" id="emCount"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="panel" id="panel-backup">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Backup and restore</h2><p>Everything lives in this browser. One cleared cache and it is gone — take a backup at the end of every month.</p></div>
+        <div class="rule"></div>
+        <div class="rem-grid">
+          <div class="card">
+            <h3>Download a backup</h3>
+            <p class="sub">One JSON file holding the company details, every recorded date, your edits, added items and reminder settings.</p>
+            <div class="stat-line" id="bkStats">—</div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="bkDownload">Download backup</button>
+              <button class="btn btn-sm" id="bkCsv">Export register as CSV</button>
+            </div>
+            <p class="stat-line" id="bkLast"></p>
+          </div>
+          <div class="card">
+            <h3>Restore from a backup</h3>
+            <p class="sub">Replaces everything currently in this browser with the file you choose. Take a fresh backup first.</p>
+            <input type="file" id="bkFile" accept="application/json,.json" style="font-size:12px;width:100%">
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn btn-sm" id="bkRestore">Restore</button>
+            </div>
+            <p class="err" id="bkErr"></p>
+          </div>
+        </div>
+        <div class="callout"><b>Also worth knowing:</b> the file opens straight from your disk, so nothing is uploaded anywhere. That also means a backup taken on one machine will not appear on another — move the JSON across by hand, or keep the HTML and its backup together on a shared drive.</div>
+      </section>
+    </div>
+
+    <div class="panel" id="panel-res">
+      <div class="subtabs" id="subTabs">
+        <button class="subtab on" data-sub="sebi">SEBI</button>
+        <button class="subtab" data-sub="bse">BSE</button>
+        <button class="subtab" data-sub="nse">NSE</button>
+        <button class="subtab" data-sub="ca">Companies Act 2013</button>
+      </div>
+
+<div class="subpanel on" id="sub-sebi">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>SEBI — regulations and circulars</h2><p>Every date in this calendar traces back to one of these. Check the master circular before each quarter closes.</p></div>
+        <div class="rule"></div>
+        <div class="linklist">
+          <a class="linkrow" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">SEBI circulars</span>
+            <span class="ld">LODR, PIT and SAST circulars, including the ones that moved the filing dates.</span>
+            <span class="lp">sebi.gov.in → Legal → Circulars</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=1&amp;ssid=7&amp;smid=0" target="_blank" rel="noopener">
+            <span class="lk">SEBI Regulations</span>
+            <span class="ld">The regulations themselves — LODR, ICDR, PIT and SAST — as amended, with every notification listed.</span>
+            <span class="lp">sebi.gov.in → Legal → Regulations</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">LODR consolidated text</span>
+            <span class="ld">The regulation as amended, with footnotes showing which amendment inserted each sub-regulation.</span>
+            <span class="lp">sebi.gov.in → Legal → Regulations</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">SEBI master circular on LODR</span>
+            <span class="ld">Compliance formats in one place — read with the 31 December 2024 integrated filing circular.</span>
+            <span class="lp">sebi.gov.in → Legal → Circulars → Master circulars</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">PIT Regulations, 2015</span>
+            <span class="ld">Trading window, pre-clearance, Form B annual disclosure, structured digital database.</span>
+            <span class="lp">sebi.gov.in → Legal → Regulations → PIT</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">SAST Regulations, 2011</span>
+            <span class="ld">Reg 29 and 30 disclosures, annual promoter disclosure at the start of the year.</span>
+            <span class="lp">sebi.gov.in → Legal → Regulations → SAST</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">
+            <span class="lk">SEBI SCORES</span>
+            <span class="ld">Investor grievances that feed the quarterly Reg 13(3) statement.</span>
+            <span class="lp">scores.sebi.gov.in → entity login</span><span class="la">Open &#8594;</span></a>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">B</span><h2>Circulars worth pinning</h2><p>The instruments this calendar is actually built on.</p></div>
+        <div class="rule"></div>
+        <div class="notes" style="border-left-color:var(--brand)">
+          <h3 style="color:var(--brand)">Watchlist</h3>
+          <ol>
+            <li><b>SEBI LODR (Amendment) Regulations, 2024</b> — notified 17 May 2024. Made prior intimation under Reg 29 a uniform two working days.</li>
+            <li><b>SEBI circular SEBI/HO/CFD/CFD-PoD-2/CIR/P/2024/185, 31 December 2024</b> — introduced Integrated Filing (Governance) and (Financial).</li>
+            <li><b>SEBI Master Circular on LODR compliance, 11 November 2024</b> — consolidates the formats.</li>
+            <li><b>SEBI (PIT) Regulations, 2015 as amended</b> — trading window from the quarter end until 48 hours after results.</li>
+            <li><b>SEBI (SAST) Regulations, 2011</b> — two working day disclosures; annual promoter filing.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+<div class="subpanel" id="sub-bse">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>BSE — filings and circulars</h2><p>Where the filings go, and the exchange circulars that set the formats.</p></div>
+        <div class="rule"></div>
+        <div class="linklist">
+          <a class="linkrow" href="https://listing.bseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">BSE Listing Centre</span>
+            <span class="ld">The filing portal: XBRL utilities, acknowledgement numbers, dissemination status.</span>
+            <span class="lp">listing.bseindia.com → Listing Compliance</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.bseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">BSE notices and circulars</span>
+            <span class="ld">Exchange-level formats and windows — the source of most late-filing fines.</span>
+            <span class="lp">bseindia.com → Corporates → Notices / Circulars</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.bseindia.com/stock-share-price/ganesh-housing-corporation-ltd/ganeshhouc/526367/" target="_blank" rel="noopener">
+            <span class="lk">Ganesh Housing on BSE</span>
+            <span class="ld">Scrip 526367 — announcements, results, shareholding pattern, annual reports.</span>
+            <span class="lp">bseindia.com → Ganesh Housing Ltd</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.bseindia.com/stock-share-price/ganesh-housing-ltd/GANESHHOU/526367/corp-announcements/" target="_blank" rel="noopener">
+            <span class="lk">Corporate announcements</span>
+            <span class="ld">Everything the company has filed, newest first — the cross-check for the register here.</span>
+            <span class="lp">bseindia.com → scrip page → Corp announcements</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://listing.bseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">Integrated filing formats</span>
+            <span class="ld">Governance and Financial XBRL utilities, current versions.</span>
+            <span class="lp">listing.bseindia.com → Integrated Filing</span><span class="la">Open &#8594;</span></a>
+        </div>
+      </section>
+    </div>
+<div class="subpanel" id="sub-nse">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>NSE — filings and circulars</h2><p>Both exchanges must be filed. Single filing covers most periodic items — confirm each time.</p></div>
+        <div class="rule"></div>
+        <div class="linklist">
+          <a class="linkrow" href="https://www.nseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">NSE circulars</span>
+            <span class="ld">Listing circulars and compliance formats.</span>
+            <span class="lp">nseindia.com → Resources → Exchange communication → Circulars</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://neaps.nseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">NEAPS filing portal</span>
+            <span class="ld">The NSE side of every filing: Integrated Filing, shareholding pattern, announcements.</span>
+            <span class="lp">neaps.nseindia.com → login</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.nseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">Ganesh Housing on NSE</span>
+            <span class="ld">Symbol GANESHHOU — price, announcements and filed documents.</span>
+            <span class="lp">nseindia.com → GANESHHOU</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.nseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">Trading holidays</span>
+            <span class="ld">Needed to count two working days for a Reg 29 intimation — the count runs on exchange trading days only.</span>
+            <span class="lp">nseindia.com → Market data → Trading holidays</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.nseindia.com/" target="_blank" rel="noopener">
+            <span class="lk">Corporate filings</span>
+            <span class="ld">Financial results, shareholding pattern and board meeting outcomes as filed.</span>
+            <span class="lp">nseindia.com → Companies listing → Corporate filings</span><span class="la">Open &#8594;</span></a>
+        </div>
+      </section>
+    </div>
+<div class="subpanel" id="sub-ca">
+      <section style="margin-top:26px">
+        <div class="sec-head"><span class="sec-num">A</span><h2>Companies Act 2013 — text, rules and portals</h2><p>The Act, the rules that carry the filing dates, and the forms themselves.</p></div>
+        <div class="rule"></div>
+        <div class="linklist">
+          <a class="linkrow" href="https://e-book.icsi.edu/default.aspx" target="_blank" rel="noopener">
+            <span class="lk">Companies Act 2013 — ICSI e-book</span>
+            <span class="ld">The Institute of Company Secretaries' e-library copy of the Act, section by section.</span>
+            <span class="lp">e-book.icsi.edu</span><span class="la">Open &#8594;</span></a>
+          <a class="linkrow" href="https://www.icsi.edu/" target="_blank" rel="noopener">
+            <span class="lk">ICSI secretarial standards</span>
+            <span class="ld">SS-1 to SS-4 — notice periods, quorum, minutes, board's report disclosures.</span>
+            <span class="lp">icsi.edu → Standards → Secretarial Standards</span><span class="la">Open &#8594;</span></a>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="sec-num">B</span><h2>Provisions used in this calendar</h2><p>What each section requires and where its deadline sits.</p></div>
+        <div class="rule"></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th style="width:130px">Provision</th><th>What it requires</th><th style="width:290px">Deadline in this calendar</th></tr></thead>
+            <tbody>
+              <tr><td class="prov">Sec 92</td><td class="item"><span class="ttl">Annual return, Form MGT-7</span></td><td class="freq">Within 60 days of the AGM</td></tr>
+              <tr><td class="prov">Sec 96</td><td class="item"><span class="ttl">Annual general meeting</span></td><td class="freq">Within 6 months of FY end — by 30 September 2027</td></tr>
+              <tr><td class="prov">Sec 101</td><td class="item"><span class="ttl">Notice of a general meeting</span></td><td class="freq">21 clear days before the meeting</td></tr>
+              <tr><td class="prov">Sec 123</td><td class="item"><span class="ttl">Dividend payment</span></td><td class="freq">Within 30 days of declaration; unpaid amount to a separate account in 7 days</td></tr>
+              <tr><td class="prov">Sec 124</td><td class="item"><span class="ttl">Unpaid dividend and IEPF transfer</span></td><td class="freq">Transfer within 30 days of the seven-year period expiring</td></tr>
+              <tr><td class="prov">Sec 134</td><td class="item"><span class="ttl">Board's report</span></td><td class="freq">With the annual report, ahead of the AGM</td></tr>
+              <tr><td class="prov">Sec 135</td><td class="item"><span class="ttl">CSR — spend, committee and Form CSR-2</span></td><td class="freq">2% of average net profit of three years; CSR-2 by 31 March after AOC-4</td></tr>
+              <tr><td class="prov">Sec 137</td><td class="item"><span class="ttl">Financial statements, Form AOC-4</span></td><td class="freq">Within 30 days of the AGM; ₹100 per day late fee</td></tr>
+              <tr><td class="prov">Sec 138</td><td class="item"><span class="ttl">Internal audit</span></td><td class="freq">Quarterly reporting to the audit committee</td></tr>
+              <tr><td class="prov">Sec 173</td><td class="item"><span class="ttl">Board meetings</span></td><td class="freq">4 a year, gap not more than 120 days</td></tr>
+              <tr><td class="prov">Sec 177</td><td class="item"><span class="ttl">Audit committee</span></td><td class="freq">4 meetings a year, gap not more than 120 days</td></tr>
+              <tr><td class="prov">Sec 178</td><td class="item"><span class="ttl">NRC and Stakeholders Relationship Committee</span></td><td class="freq">At least once a year each</td></tr>
+              <tr><td class="prov">Sec 184</td><td class="item"><span class="ttl">Disclosure of interest by directors</span></td><td class="freq">DIR-8 at the first board meeting of the year; MBP-1 as an interest arises</td></tr>
+              <tr><td class="prov">Sec 188</td><td class="item"><span class="ttl">Related party transactions</span></td><td class="freq">Approval before the transaction</td></tr>
+              <tr><td class="prov">Sec 204</td><td class="item"><span class="ttl">Secretarial audit, Form MR-3</span></td><td class="freq">Annexed to the board's report each year</td></tr>
+              <tr><td class="prov">Sec 405</td><td class="item"><span class="ttl">MSME-1 return of outstanding dues</span></td><td class="freq">Half-yearly — 30 April and 31 October</td></tr>
+              <tr><td class="prov">Rule 12A</td><td class="item"><span class="ttl">DIR-3 KYC of directors</span></td><td class="freq">30 September each year</td></tr>
+              <tr><td class="prov">Rule 16</td><td class="item"><span class="ttl">DPT-3 return of deposits</span></td><td class="freq">30 June each year</td></tr>
+              <tr><td class="prov">Rule 12(1B)</td><td class="item"><span class="ttl">Form CSR-2</span></td><td class="freq">31 March following the year — MCA has extended it before</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    </div>
+
+    <footer>
+      <span>Ganesh Housing Limited · Compliance Calendar · FY 2026-27</span>
+      <span id="footStamp">—</span>
+    </footer>
+  </div>
+</div>
+
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="mdTitle">Edit obligation</h3><button class="btn btn-sm btn-ghost" id="mdClose">Close</button></div>
+    <div class="field"><label>Obligation</label><input type="text" id="mdT" placeholder="e.g. Shareholding pattern — Q3"></div>
+    <div class="grid2">
+      <div class="field"><label>Provision</label><input type="text" id="mdP" placeholder="Reg 31(1)"></div>
+      <div class="field"><label>Due date <span style="text-transform:none;letter-spacing:0">(blank = event-based)</span></label><input type="date" id="mdD"></div>
+      <div class="field"><label>Frequency</label><select id="mdF"><option>Quarterly</option><option>Half-yearly</option><option>Annual</option><option>Monthly</option><option>Event</option><option>Continuous</option></select></div>
+      <div class="field"><label>Owner</label><input type="text" id="mdO" placeholder="CS / CFO"></div>
+      <div class="field"><label>Risk if missed</label><select id="mdR"><option>Critical</option><option>High</option><option>Medium</option></select></div>
+      <div class="field"><label>Statute</label><select id="mdC"><option value="LODR">SEBI LODR</option><option value="PIT">PIT</option><option value="SAST">SAST</option><option value="CA">Companies Act</option></select></div>
+      <div class="field"><label>Applies to</label><select id="mdS"><option value="FY27">FY 2026-27</option><option value="Spill">FY 2027-28 spill-over</option></select></div>
+      <div class="field"><label>Note</label><input type="text" id="mdN" placeholder="Timeline, caveat, owner instruction"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-sm" id="mdSave">Save</button>
+      <button class="btn btn-sm" id="mdReset" hidden>Reset to default</button>
+      <button class="btn btn-sm" id="mdDel" hidden>Delete item</button>
+      <span class="err" id="mdErr"></span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="summaryModal" hidden>
+  <div class="modal-card summary-card">
+    <div class="modal-head">
+      <h3>Summary</h3>
+      <button class="btn btn-sm btn-ghost" id="summaryClose">Close</button>
+    </div>
+    <div class="sum-wrap">
+      <div class="sum-rail" id="sumRail">
+        <button class="sum-tab on" data-pane="type">Reporting type</button>
+        <button class="sum-tab" data-pane="total">Total compliance</button>
+        <button class="sum-tab" data-pane="due">Summary of due dates</button>
+      </div>
+      <div class="sum-body">
+        <div class="sum-pane on" id="pane-type">
+          <p class="sum-lede">Type of compliance — monthly, quarter, half yearly, annually or event based.</p>
+          <div class="report-list" id="reportList"></div>
+        </div>
+        <div class="sum-pane" id="pane-total"><div id="totalList"></div></div>
+        <div class="sum-pane" id="pane-due"><div id="dueList"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card settings-card">
+    <div class="modal-head">
+      <h3 id="settingsTitle">Email reminders</h3>
+      <button class="btn btn-sm btn-ghost" id="settingsClose">Close</button>
+    </div>
+    <div id="settingsBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="data" type="application/json">[{"d":"2026-04-30","t":"Regulation 7(3) – Compliance Certificate","p":"LODR Reg 7(3)","c":"LODR","f":"Half-yearly","o":"CS / CFO","r":"High","n":"Within 30 days of the half-year end","sc":"FY27","ord":120},{"d":"2026-05-29","t":"Integrated Filing – Financials: Regulation 33(3) Audited Annual Results","p":"LODR Reg 33(3), 23(9), 32 — IF circular 31 Dec 2024","c":"LODR","f":"Annual","o":"CFO","r":"Critical","n":"Within 60 days of the year end","sc":"FY27","ord":60},{"d":"2026-05-30","t":"Regulation 24A(2) – Annual Secretarial Compliance Report","p":"LODR Reg 24A(2)","c":"LODR","f":"Annual","o":"PCS / CS","r":"High","n":"Within 60 days of the year end","sc":"FY27","ord":130},{"d":"2026-06-30","t":"Section 73 / Rule 16 – Form DPT-3","p":"Companies Act, Deposits Rules Rule 16","c":"CA","f":"Annual","o":"CFO","r":"Medium","n":"As at 31 March, with auditor's certificate","sc":"FY27","ord":180},{"d":"2026-07-21","t":"Regulation 31(1)(b) – Shareholding Pattern","p":"LODR Reg 31(1)(b)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"21 days from the quarter end","sc":"FY27","ord":20},{"d":"2026-07-30","t":"Integrated Filing – Governance: Regulation 27(2) and 13(3)","p":"LODR Reg 10(1A), 27(2), 13(3)","c":"LODR","f":"Quarterly","o":"CS","r":"High","n":"Investor grievance statement + corporate governance compliance report, 30 days","sc":"FY27","ord":30},{"d":"2026-08-14","t":"Integrated Filing – Financials: Regulation 33(3) Financial Results","p":"LODR Reg 33(3), 23(9), 32(1)","c":"LODR","f":"Quarterly","o":"CFO / CS","r":"Critical","n":"Results, RPT disclosure, statement of deviation, default status — 45 days","sc":"FY27","ord":60},{"d":"2026-09-11","t":"Section 96 – Annual General Meeting","p":"Companies Act Sec 96 · LODR Reg 36(1)","c":"CA","f":"Annual","o":"CS","r":"Critical","n":"Held through VC/OAVM; notice and annual report dispatched under Reg 34(1)","sc":"FY27","ord":150},{"d":"2026-09-13","t":"Regulation 44(3) – Voting Results","p":"LODR Reg 44(3)","c":"LODR","f":"Event","o":"CS / Scrutiniser","r":"High","n":"Within 2 working days of the AGM concluding","sc":"FY27","ord":100},{"d":"2026-09-13","t":"Regulation 47 / Regulation 30 – Newspaper Publication","p":"LODR Reg 47(1)(b)","c":"LODR","f":"Event","o":"CS","r":"Medium","n":"Within 48 hours, English and Gujarati","sc":"FY27","ord":90},{"d":"2026-09-30","t":"Rule 12A – Form DIR-3 KYC","p":"Companies (Appointment) Rules, Rule 12A","c":"CA","f":"Annual","o":"CS","r":"High","n":"Non-filing deactivates the DIN","sc":"FY27","ord":190},{"d":"2026-10-11","t":"Section 137 – Form AOC-4","p":"Companies Act Sec 137","c":"CA","f":"Annual","o":"CFO","r":"Critical","n":"Within 30 days of the AGM; ₹100 per day late fee","sc":"FY27","ord":160},{"d":"2026-10-21","t":"Regulation 31(1)(b) – Shareholding Pattern","p":"LODR Reg 31(1)(b)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"21 days from the quarter end","sc":"FY27","ord":20},{"d":"2026-10-30","t":"Integrated Filing – Governance: Regulation 27(2) and 13(3)","p":"LODR Reg 10(1A), 27(2), 13(3)","c":"LODR","f":"Quarterly","o":"CS","r":"High","n":"30 days from the quarter end","sc":"FY27","ord":30},{"d":"2026-10-30","t":"Regulation 7(3) – Compliance Certificate","p":"LODR Reg 7(3)","c":"LODR","f":"Half-yearly","o":"CS / CFO","r":"High","n":"Signed by the compliance officer with the CEO or CFO","sc":"FY27","ord":120},{"d":"2026-10-31","t":"Section 405 – Form MSME-1","p":"Companies Act Sec 405 · MSME Form 1","c":"CA","f":"Half-yearly","o":"CFO","r":"Medium","n":"Dues to micro and small suppliers outstanding over 45 days, Apr–Sep","sc":"FY27","ord":200},{"d":"2026-11-10","t":"Section 92 – Form MGT-7","p":"Companies Act Sec 92","c":"CA","f":"Annual","o":"CS","r":"Critical","n":"Within 60 days of the AGM; ₹100 per day late fee","sc":"FY27","ord":170},{"d":"2026-11-14","t":"Integrated Filing – Financials: Regulation 33(3) Financial Results","p":"LODR Reg 33(3), 23(9), 32(1)","c":"LODR","f":"Quarterly","o":"CFO / CS","r":"Critical","n":"Includes the half-yearly related party transaction disclosure","sc":"FY27","ord":60},{"d":"2027-01-21","t":"Regulation 31(1)(b) – Shareholding Pattern","p":"LODR Reg 31(1)(b)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"21 days from the quarter end","sc":"FY27","ord":20},{"d":"2027-01-30","t":"Integrated Filing – Governance: Regulation 27(2) and 13(3)","p":"LODR Reg 10(1A), 27(2), 13(3)","c":"LODR","f":"Quarterly","o":"CS","r":"High","n":"30 days from the quarter end","sc":"FY27","ord":30},{"d":"2027-02-14","t":"Integrated Filing – Financials: Regulation 33(3) Financial Results","p":"LODR Reg 33(3), 23(9), 32(1)","c":"LODR","f":"Quarterly","o":"CFO / CS","r":"Critical","n":"Results with limited review report, 45 days","sc":"FY27","ord":60},{"d":"2027-03-31","t":"Section 135 / Rule 12(1B) – Form CSR-2","p":"Companies Act Sec 135","c":"CA","f":"Annual","o":"CS","r":"Medium","n":"Filed after AOC-4; MCA has extended this date repeatedly — check the portal","sc":"FY27","ord":210},{"d":"2027-03-31","t":"Section 134 – Board's Report","p":"Companies Act Sec 134 · LODR Reg 34","c":"CA","f":"Annual","o":"CS / CFO","r":"High","n":"Drafting milestone so the FY 2026-27 audit can start on clean documents","sc":"FY27","ord":220},{"d":"2027-04-07","t":"SAST Regulation 31(4) – Annual Disclosure by Promoters","p":"SEBI (SAST) Regulations 2011, Reg 31(4)","c":"SAST","f":"Annual","o":"CS","r":"High","n":"Within 7 days of the year end — confirm the current form with the exchange circular","sc":"Spill","ord":240},{"d":"2027-04-21","t":"Regulation 31(1)(b) – Shareholding Pattern","p":"LODR Reg 31(1)(b)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"21 days from the quarter end","sc":"Spill","ord":20},{"d":"2027-04-30","t":"Integrated Filing – Governance: Regulation 27(2) and 13(3)","p":"LODR Reg 10(1A), 27(2), 13(3)","c":"LODR","f":"Quarterly","o":"CS","r":"High","n":"30 days from the quarter end","sc":"Spill","ord":30},{"d":"2027-04-30","t":"Regulation 7(3) – Compliance Certificate","p":"LODR Reg 7(3)","c":"LODR","f":"Half-yearly","o":"CS / CFO","r":"High","n":"30 days from the half-year end","sc":"Spill","ord":120},{"d":"2027-04-30","t":"PIT Regulation 7(2) – Annual Disclosure in Form B","p":"SEBI (PIT) Regulations 2015, Reg 7(2)","c":"PIT","f":"Annual","o":"CS","r":"High","n":"Within 30 days of the year end","sc":"Spill","ord":230},{"d":"2027-04-30","t":"Section 405 – Form MSME-1","p":"Companies Act Sec 405 · MSME Form 1","c":"CA","f":"Half-yearly","o":"CFO","r":"Medium","n":"Second half-year return","sc":"Spill","ord":200},{"d":"2027-05-30","t":"Integrated Filing – Financials: Regulation 33(3) Audited Annual Results","p":"LODR Reg 33(3), 23(9), 32","c":"LODR","f":"Annual","o":"CFO","r":"Critical","n":"Within 60 days of the year end; dividend recommendation","sc":"Spill","ord":60},{"d":"2027-05-30","t":"Regulation 24A(2) – Annual Secretarial Compliance Report","p":"LODR Reg 24A(2)","c":"LODR","f":"Annual","o":"PCS / CS","r":"High","n":"Within 60 days of the year end","sc":"Spill","ord":130},{"d":"2027-06-30","t":"Section 73 / Rule 16 – Form DPT-3","p":"Companies Act, Deposits Rules Rule 16","c":"CA","f":"Annual","o":"CFO","r":"Medium","n":"As at 31 March 2027","sc":"Spill","ord":180},{"d":"2027-09-30","t":"Section 96 – Annual General Meeting","p":"Companies Act Sec 96 · LODR Reg 36(1)","c":"CA","f":"Annual","o":"CS","r":"Critical","n":"Notice with 21 clear days; annual report under Reg 34(1)","sc":"Spill","ord":150},{"d":"2027-09-30","t":"Rule 12A – Form DIR-3 KYC","p":"Companies (Appointment) Rules, Rule 12A","c":"CA","f":"Annual","o":"CS","r":"High","n":"Annual cycle repeats","sc":"Spill","ord":190},{"d":"2027-10-30","t":"Section 137 – Form AOC-4","p":"Companies Act Sec 137","c":"CA","f":"Annual","o":"CFO","r":"Critical","n":"30 days from the AGM","sc":"Spill","ord":160},{"d":"2027-11-29","t":"Section 92 – Form MGT-7","p":"Companies Act Sec 92","c":"CA","f":"Annual","o":"CS","r":"Critical","n":"60 days from the AGM","sc":"Spill","ord":170},{"d":"2026-04-15","t":"Regulation 74(5) of SEBI (Depositories and Participants) Regulations, 2018","p":"SEBI (DP) Regulations 2018, Reg 74(5)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"Within 15 days from the end of the quarter","sc":"FY27","ord":50},{"d":"2026-07-15","t":"Regulation 74(5) of SEBI (Depositories and Participants) Regulations, 2018","p":"SEBI (DP) Regulations 2018, Reg 74(5)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"Within 15 days from the end of the quarter","sc":"FY27","ord":50},{"d":"2026-10-15","t":"Regulation 74(5) of SEBI (Depositories and Participants) Regulations, 2018","p":"SEBI (DP) Regulations 2018, Reg 74(5)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"Within 15 days from the end of the quarter","sc":"FY27","ord":50},{"d":"2027-01-15","t":"Regulation 74(5) of SEBI (Depositories and Participants) Regulations, 2018","p":"SEBI (DP) Regulations 2018, Reg 74(5)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"Within 15 days from the end of the quarter","sc":"FY27","ord":50},{"d":"2027-04-15","t":"Regulation 74(5) of SEBI (Depositories and Participants) Regulations, 2018","p":"SEBI (DP) Regulations 2018, Reg 74(5)","c":"LODR","f":"Quarterly","o":"CS / RTA","r":"High","n":"Within 15 days from the end of the quarter","sc":"Spill","ord":50},{"d":"2026-04-30","t":"Regulation 55A – Reconciliation of Share Capital Audit","p":"LODR Reg 55A · SEBI (DP) Regulations 2018, Reg 76","c":"LODR","f":"Quarterly","o":"PCS / RTA","r":"High","n":"Within 30 days from the end of the quarter — CA or PCS report reconciling issued, listed and demat capital","sc":"FY27","ord":40},{"d":"2026-07-30","t":"Regulation 55A – Reconciliation of Share Capital Audit","p":"LODR Reg 55A · SEBI (DP) Regulations 2018, Reg 76","c":"LODR","f":"Quarterly","o":"PCS / RTA","r":"High","n":"Within 30 days from the end of the quarter — CA or PCS report reconciling issued, listed and demat capital","sc":"FY27","ord":40},{"d":"2026-10-30","t":"Regulation 55A – Reconciliation of Share Capital Audit","p":"LODR Reg 55A · SEBI (DP) Regulations 2018, Reg 76","c":"LODR","f":"Quarterly","o":"PCS / RTA","r":"High","n":"Within 30 days from the end of the quarter — CA or PCS report reconciling issued, listed and demat capital","sc":"FY27","ord":40},{"d":"2027-01-30","t":"Regulation 55A – Reconciliation of Share Capital Audit","p":"LODR Reg 55A · SEBI (DP) Regulations 2018, Reg 76","c":"LODR","f":"Quarterly","o":"PCS / RTA","r":"High","n":"Within 30 days from the end of the quarter — CA or PCS report reconciling issued, listed and demat capital","sc":"FY27","ord":40},{"d":"2027-04-30","t":"Regulation 55A – Reconciliation of Share Capital Audit","p":"LODR Reg 55A · SEBI (DP) Regulations 2018, Reg 76","c":"LODR","f":"Quarterly","o":"PCS / RTA","r":"High","n":"Within 30 days from the end of the quarter — CA or PCS report reconciling issued, listed and demat capital","sc":"Spill","ord":40},{"d":"2026-04-30","t":"Regulation 40(9) – Certificate from Practising Company Secretary","p":"LODR Reg 40(9), 40(10)","c":"LODR","f":"Half-yearly","o":"PCS / RTA","r":"Medium","n":"Within one month of the end of each half year — all certificates issued within 30 days of lodgement","sc":"FY27","ord":110},{"d":"2026-10-30","t":"Regulation 40(9) – Certificate from Practising Company Secretary","p":"LODR Reg 40(9), 40(10)","c":"LODR","f":"Half-yearly","o":"PCS / RTA","r":"Medium","n":"Within one month of the end of each half year — all certificates issued within 30 days of lodgement","sc":"FY27","ord":110},{"d":"2027-04-30","t":"Regulation 40(9) – Certificate from Practising Company Secretary","p":"LODR Reg 40(9), 40(10)","c":"LODR","f":"Half-yearly","o":"PCS / RTA","r":"Medium","n":"Within one month of the end of each half year — all certificates issued within 30 days of lodgement","sc":"Spill","ord":110},{"d":"2026-08-14","t":"Regulation 30 – Investor Presentation","p":"LODR Reg 30, Sch III","c":"LODR","f":"Quarterly","o":"CS / CFO","r":"Medium","n":"Within 2 days of the board meeting approving results, where an investor presentation is made","sc":"FY27","ord":80},{"d":"2026-11-14","t":"Regulation 30 – Investor Presentation","p":"LODR Reg 30, Sch III","c":"LODR","f":"Quarterly","o":"CS / CFO","r":"Medium","n":"Within 2 days of the board meeting approving results, where an investor presentation is made","sc":"FY27","ord":80},{"d":"2027-02-14","t":"Regulation 30 – Investor Presentation","p":"LODR Reg 30, Sch III","c":"LODR","f":"Quarterly","o":"CS / CFO","r":"Medium","n":"Within 2 days of the board meeting approving results, where an investor presentation is made","sc":"FY27","ord":80},{"d":"2027-05-30","t":"Regulation 30 – Investor Presentation","p":"LODR Reg 30, Sch III","c":"LODR","f":"Quarterly","o":"CS / CFO","r":"Medium","n":"Within 2 days of the board meeting approving results, where an investor presentation is made","sc":"Spill","ord":80},{"d":"2026-08-14","t":"Regulation 32(6) – Monitoring Agency Report","p":"LODR Reg 32(6)","c":"LODR","f":"Quarterly","o":"CFO","r":"Medium","n":"Within 45 days of the quarter end — only where a monitoring agency is appointed for issue proceeds; not applicable if none","sc":"FY27","ord":70},{"d":"2026-11-14","t":"Regulation 32(6) – Monitoring Agency Report","p":"LODR Reg 32(6)","c":"LODR","f":"Quarterly","o":"CFO","r":"Medium","n":"Within 45 days of the quarter end — only where a monitoring agency is appointed for issue proceeds; not applicable if none","sc":"FY27","ord":70},{"d":"2027-02-14","t":"Regulation 32(6) – Monitoring Agency Report","p":"LODR Reg 32(6)","c":"LODR","f":"Quarterly","o":"CFO","r":"Medium","n":"Within 45 days of the quarter end — only where a monitoring agency is appointed for issue proceeds; not applicable if none","sc":"FY27","ord":70},{"d":"2026-08-20","t":"Regulation 34(1) – Annual Report","p":"LODR Reg 34(1), 34(2)(f), 24A(1)","c":"LODR","f":"Annual","o":"CS","r":"Critical","n":"Not later than the day of commencement of dispatch and at least 21 clear days before the AGM — carries BRSR and Form MR-3","sc":"FY27","ord":140},{"d":"2026-06-30","t":"Closure of Trading Window – PIT Regulation 9","p":"SEBI (PIT) Regulations 2015, Reg 9","c":"PIT","f":"Quarterly","o":"CS","r":"Critical","n":"Trading window closes at the end of the quarter and reopens 48 hours after results","sc":"FY27","ord":10},{"d":"2026-09-30","t":"Closure of Trading Window – PIT Regulation 9","p":"SEBI (PIT) Regulations 2015, Reg 9","c":"PIT","f":"Quarterly","o":"CS","r":"Critical","n":"Trading window closes at the end of the quarter and reopens 48 hours after results","sc":"FY27","ord":10},{"d":"2026-12-31","t":"Closure of Trading Window – PIT Regulation 9","p":"SEBI (PIT) Regulations 2015, Reg 9","c":"PIT","f":"Quarterly","o":"CS","r":"Critical","n":"Trading window closes at the end of the quarter and reopens 48 hours after results","sc":"FY27","ord":10},{"d":"2027-03-31","t":"Closure of Trading Window – PIT Regulation 9","p":"SEBI (PIT) Regulations 2015, Reg 9","c":"PIT","f":"Quarterly","o":"CS","r":"Critical","n":"Trading window closes at the end of the quarter and reopens 48 hours after results","sc":"FY27","ord":10}]</script>
+
+<script>
+/* ======================= base ======================= */
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var DATA = JSON.parse(document.getElementById('data').textContent);
+DATA.forEach(function(r,i){ r.id = 'i'+i; });
+
+var EVENTS = [
+{t:"Regulation 29 – Prior Intimation of Board Meeting",p:"Reg 29(1)",tl:"At least 2 working days before, excluding both the intimation date and the meeting date",o:"CS",r:"Critical",g:"Board meeting to consider results, dividend, fund raise, buyback, delisting, bonus"},
+{t:"Regulation 30 (6) – Outcome of Board Meeting",p:"Reg 30(6)",tl:"Within 30 minutes of the meeting concluding",o:"CS",r:"Critical",g:"Every board meeting"},
+{t:"Regulation 30 – Material Events and Information",p:"Reg 30 · Sch III",tl:"Within 24 hours",o:"CS / CFO",r:"Critical",g:"Any event in Para A of Part A, Schedule III"},
+{t:"Regulation 28 / 30 – Analyst or Investor Meet",p:"Reg 28(1), 30(6)",tl:"Intimation 2 working days before; transcript within 5 working days",o:"CS",r:"High",g:"Con-call, earnings call, one-on-one institutional meeting"},
+{t:"Regulation 42 – Record Date",p:"Reg 42",tl:"At least 7 working days before the record date",o:"CS / RTA",r:"High",g:"Dividend, split, bonus, rights"},
+{t:"Regulation 30 – Credit Rating Action",p:"Reg 30 · Para A(6)",tl:"Within 24 hours of receipt",o:"CFO",r:"High",g:"Any revision or reaffirmation by a rating agency"},
+{t:"Section 123 / 124 – Dividend Payment and Unpaid Dividend Account",p:"Sec 123, 124",tl:"Payment within 30 days of declaration; unpaid amount to a separate account within 7 days",o:"CFO",r:"High",g:"Dividend declared at the AGM"},
+{t:"Section 124 (5) – Transfer of Unpaid Dividend to IEPF",p:"Sec 124(5), (6)",tl:"Within 30 days of the seven-year period expiring",o:"CS / RTA",r:"High",g:"Dividend remaining unclaimed for seven years"},
+{t:"Regulation 23 / Section 188 – Related Party Transaction Approval",p:"Sec 177, 188 · Reg 23",tl:"Audit committee approval before the transaction; board and shareholder approval where thresholds cross",o:"CFO / CS",r:"Critical",g:"Any RPT, including the omnibus approvals for the year"},
+{t:"Section 185 / 186 – Loans, Investments and Guarantees",p:"Sec 185, 186",tl:"Board approval before the transaction; special resolution where limits are crossed",o:"CFO",r:"High",g:"Inter-corporate loans or guarantees"},
+{t:"Section 184 – Disclosure of Interest by Directors",p:"Sec 184 · SS-1",tl:"DIR-8 at the first board meeting of the financial year; MBP-1 as and when an interest arises",o:"CS",r:"High",g:"Start of FY 2027-28, and any change mid-year"},
+{t:"Section 90 – BEN-2 Significant Beneficial Owner",p:"Sec 90 · BEN-2",tl:"Within 30 days of receiving the declaration",o:"CS",r:"Medium",g:"SBO declaration from a shareholder"},
+{t:"Regulation 24A (1) / Section 204 – Secretarial Audit Report (Form MR-3)",p:"Sec 204 · Reg 24A(1)",tl:"Form MR-3 annexed to the board's report each year",o:"PCS",r:"High",g:"Annual report preparation"},
+{t:"Regulation 34 (2) (f) – Business Responsibility and Sustainability Report",p:"Reg 34(2)(f)",tl:"Part of the annual report; published with the AGM notice",o:"CS / Sustainability",r:"High",g:"Top 1000 listed entity by market capitalisation"},
+{t:"Regulation 17 (8) – CEO / CFO Certification on Financial Reporting",p:"Reg 17(8)",tl:"Placed before the board with every set of results",o:"CFO",r:"High",g:"Quarterly and annual results"},
+{t:"Regulation 46 – Website Disclosure Upkeep",p:"Reg 46",tl:"Continuous — policies, results, notices, shareholding, contact details",o:"CS",r:"Medium",g:"Standing obligation, audited in the secretarial audit"},
+{t:"Section 138 – Internal Audit Reporting",p:"Sec 138",tl:"Quarterly report to the audit committee",o:"Internal Auditor",r:"Medium",g:"Each quarter"},
+{t:"PIT Regulation 3 (5) – Structured Digital Database for UPSI",p:"PIT Reg 3(5), (6)",tl:"Maintained continuously, with entries for every sharing of unpublished price sensitive information",o:"CS",r:"Critical",g:"Any UPSI sharing, and the results cycle"},
+{t:"PIT Regulation 9 – Pre-clearance of Trades and Contra-trade Bar",p:"PIT Reg 9 · Code of Conduct",tl:"Pre-clearance before every trade by a designated person; six-month contra-trade restriction",o:"CS",r:"High",g:"Every trade by a designated person"},
+{t:"PIT Regulation 7 (3) – Disclosure of Insider Trades to the Exchanges",p:"PIT Reg 7(3)",tl:"Within 2 working days of receiving the disclosure",o:"CS",r:"High",g:"Form C received from a designated person or promoter"},
+{t:"SAST Regulation 29 / 30 – Acquisition and Continuing Disclosures",p:"SAST Reg 29, 30",tl:"Within 2 working days of the triggering acquisition or change",o:"CS / Acquirer",r:"High",g:"Crossing 5%, or a 2% change thereafter"},
+{t:"Regulation 43 – Dividend Distribution Policy Review",p:"Reg 43",tl:"Annual review and website disclosure",o:"CFO / CS",r:"Medium",g:"Top 1000 listed entity"},
+{t:"Regulation 13 (3) – Investor Grievance Redressal",p:"Reg 13(3) · SCORES",tl:"Within the timeline fixed by SEBI for each complaint; reported quarterly in the governance filing",o:"CS / RTA",r:"High",g:"Complaint received on SCORES or by post"}
+];
+
+EVENTS.forEach(function(e,i){ e.id = 'e'+i; e.c = 'EV'; e.d = ''; e.n = e.tl; e.base = true; });
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONFULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DAY = 86400000;
+
+function parseD(s){ var a = s.split('-'); return new Date(+a[0], +a[1]-1, +a[2]); }
+function fmt(s){ var d = parseD(s); return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(); }
+function fmtShort(s){ var d = parseD(s); return d.getDate()+' '+MON[d.getMonth()]; }
+function iso(d){ var m = d.getMonth()+1, dd = d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd; }
+function todayISO(){ return iso(new Date()); }
+function daysTo(s){ var t = new Date(); var a = new Date(t.getFullYear(),t.getMonth(),t.getDate()); return Math.round((parseD(s)-a)/DAY); }
+function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ======================= store ======================= */
+var SEED_TEAM = ['Simran Bhaya','Jasmin Jani','Praveen Kumar','Vijay Lalaji'];
+var KEY = 'ghl_compliance_v2';
+var DEFAULT_DB = { users:[], filings:{}, overrides:{}, custom:[], web:{}, meetings:{}, company:null, reminder:null, prefs:{ lead:7, extra:'', incEvent:'no', lastSent:null, lastBackup:null } };
+var DB = loadDB();
+var ME = null;
+
+function freshDB(){
+  var d = JSON.parse(JSON.stringify(DEFAULT_DB));
+  d.users = SEED_TEAM.map(function(nm){ return { name:nm, email:'' }; });
+  return d;
+}
+function loadDB(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return freshDB();
+    var d = JSON.parse(raw);
+    d.users = d.users || [];
+    if(!d.users.length){ d.users = SEED_TEAM.map(function(nm){ return { name:nm, email:'' }; }); }
+    d.filings = d.filings || {}; d.overrides = d.overrides || {};
+    d.custom = Array.isArray(d.custom) ? d.custom : [];
+    d.web = d.web || {};
+    d.meetings = d.meetings || {};
+    d.company = d.company || null; d.reminder = d.reminder || null;
+    d.prefs = Object.assign({ lead:7, extra:'', incEvent:'no', lastSent:null }, d.prefs||{});
+    return d;
+  }catch(e){ return freshDB(); }
+}
+function saveDB(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ toast('Could not save — storage blocked in this browser'); } }
+
+/* ======================= password ======================= */
+function fnv(s){ var h = 0x811c9dc5; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = (h*0x01000193)>>>0; } return ('00000000'+h.toString(16)).slice(-8); }
+function hashPw(pw, salt, cb){
+  if(window.crypto && crypto.subtle && window.isSecureContext){
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt+'|'+pw)).then(function(buf){
+      var b = new Uint8Array(buf), out = '';
+      for(var i=0;i<b.length;i++){ out += ('0'+b[i].toString(16)).slice(-2); }
+      cb(out);
+    }).catch(function(){ cb('f'+fnv(salt+'|'+pw)); });
+  } else {
+    cb('f'+fnv(salt+'|'+pw));
+  }
+}
+function makeSalt(){ return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); }
+
+/* ======================= working identity ======================= */
+function actingEmail(name){
+  var u = DB.users.filter(function(x){ return x.name === name; })[0];
+  return u ? (u.email || '') : '';
+}
+function setActing(name){
+  DB.acting = name; saveDB();
+  ME = { name:name, email:actingEmail(name), role:'admin' };
+  $('#footStamp').textContent = 'Working as ' + name + ' · records stored in this browser';
+}
+function populateActing(){
+  var sel = $('#actingAs');
+  var names = DB.users.map(function(u){ return u.name; });
+  if(!sel){ setActing(DB.acting || names[0] || 'Compliance team'); return; }
+  if(names.indexOf('Compliance team') < 0) names.unshift('Compliance team');
+  var cur = DB.acting && names.indexOf(DB.acting) >= 0 ? DB.acting : names[0];
+  sel.innerHTML = names.map(function(n){ return '<option'+((n===cur)?' selected':'')+'>'+esc(n)+'</option>'; }).join('');
+  setActing(cur);
+}
+
+function enterApp(){
+  renderBrand();
+  $('#leadDays').value = DB.prefs.lead;
+  $('#extraMail').value = DB.prefs.extra || '';
+  $('#incEvent').value = DB.prefs.incEvent || 'no';
+  populateActing();
+  renderAll();
+}
+
+
+
+/* ======================= tabs ======================= */
+$('#tabBar').addEventListener('click', function(e){
+  var b = e.target.closest('.tab'); if(!b) return;
+  var t = b.getAttribute('data-tab');
+  if(t === 'email' || t === 'backup'){ openSettings(t); return; }
+  $$('.tab').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+  $$('.panel').forEach(function(p){ p.classList.toggle('active', p.id === 'panel-'+t); });
+  if(t === 'company') renderCompany();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ======================= filing state ======================= */
+function filingOf(id){ return DB.filings[id] || null; }
+function isFiled(id){ var f = filingOf(id); return !!(f && f.on); }
+
+function statusFor(row){
+  var f = filingOf(row.id);
+  if(f && f.on){
+    var late = row.d && f.on > row.d;
+    return { k:'filed', label:'Filed '+fmtShort(f.on)+(late?' · late':'') };
+  }
+  var n = daysTo(row.d);
+  if(n < 0) return { k:'overdue', label:'Overdue ' + Math.abs(n) + 'd' };
+  if(n === 0) return { k:'soon', label:'Due today' };
+  if(n <= 7) return { k:'soon', label:'Due in '+n+'d' };
+  if(n <= 90) return { k:'upcoming', label:'In '+n+'d' };
+  return { k:'later', label:'In '+n+'d' };
+}
+function stHtml(st){ return '<span class="st st-'+st.k+'"><i></i>'+esc(st.label)+'</span>'; }
+function canEdit(){ return true; }
+
+/* ======================= render: dashboard ======================= */
+function allItems(){
+  var out = DATA.map(function(r){
+    var o = DB.overrides[r.id];
+    var it = o ? Object.assign({}, r, o) : Object.assign({}, r);
+    it.base = true; it.id = r.id;
+    return it;
+  });
+  EVENTS.forEach(function(e){
+    var o = DB.overrides[e.id];
+    var it = o ? Object.assign({}, e, o) : Object.assign({}, e);
+    it.base = true; it.id = e.id;
+    out.push(it);
+  });
+  (DB.custom || []).forEach(function(c){ var it = Object.assign({}, c); it.base = false; out.push(it); });
+  return out;
+}
+function quarterRank(d){
+  var q = quarterOf(d);
+  return q === 'Q1' ? 1 : q === 'Q2' ? 2 : q === 'Q3' ? 3 : q === 'Q4' ? 4 : 5;
+}
+function datedItems(){
+  return allItems().filter(function(r){ return r.d; }).sort(function(a,b){
+    var qa = quarterRank(a.d), qb = quarterRank(b.d);
+    if(qa !== qb) return qa - qb;
+    var oa = a.ord || 999, ob = b.ord || 999;
+    if(oa !== ob) return oa - ob;
+    return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0);
+  });
+}
+function itemById(id){ return allItems().filter(function(r){ return r.id === id; })[0] || null; }
+
+function renderDash(){
+  var unfiled = datedItems().filter(function(r){ return !isFiled(r.id); });
+  var overdueFirst = unfiled.filter(function(r){ return daysTo(r.d) < 0; })[0];
+  var nextUp = unfiled.filter(function(r){ return daysTo(r.d) >= 0; })[0];
+
+  var over = unfiled.filter(function(r){ return daysTo(r.d) < 0; });
+  var today = unfiled.filter(function(r){ return daysTo(r.d) === 0; });
+  var week = unfiled.filter(function(r){ var n = daysTo(r.d); return n > 0 && n <= 7; });
+  var filed = datedItems().filter(function(r){ return isFiled(r.id); });
+
+  $('#pillRem').textContent = over.length + today.length + week.length + pendingMeetings().length;
+
+  var sebiItems = datedItems().filter(function(r){ return r.c !== 'CA'; });
+  var caItems = datedItems().filter(function(r){ return r.c === 'CA'; });
+  renderDatedTable(sebiItems, $('#mainBody'));
+  renderDatedTable(caItems, $('#caBody'));
+
+  var isCa = function(r){ return /^(Section|Rule)/.test(r.t); };
+  renderDatedTable(allItems().filter(function(r){ return !r.d && isCa(r); }), $('#caEventBody'), { flat:true });
+
+  renderEq();
+  renderMeetings();
+  applyFilters();
+}
+
+
+function quarterLabel(q){
+  if(q === 'Q1') return 'Quarter ended June 2026';
+  if(q === 'Q2') return 'Quarter ended September 2026';
+  if(q === 'Q3') return 'Quarter ended December 2026';
+  if(q === 'Q4') return 'Quarter ended March 2027';
+  return 'FY 2027-28';
+}
+function dueSub(r){
+  if(!r.d) return '';
+  var f = filingOf(r.id);
+  var n = daysTo(r.d);
+  if(f && f.on) return (f.on > r.d) ? '<span class="due-sub late">filed ' + Math.round((parseD(f.on) - parseD(r.d)) / 86400000) + 'd late</span>' : '';
+  if(n < 0) return '<span class="due-sub over">' + Math.abs(n) + ' days past due</span>';
+  if(n === 0) return '<span class="due-sub soon">due today</span>';
+  return '';
+}
+function pillHtml(st){
+  var map = {
+    filed:    {c:'p-done', i:'&#10003;', t:'Filing Done'},
+    overdue:  {c:'p-over', i:'&#8593;',  t:'Overdue'},
+    event:    {c:'p-ev',   i:'&#183;',  t:'Event-based'}
+  };
+  var m = map[st.k] || {c:'p-pend', i:'&#183;', t:st.label};
+  return '<span class="pill2 ' + m.c + '"><span class="pi">' + m.i + '</span>' + esc(m.t) + '</span>';
+}
+
+var WEB_YES = /shareholding pattern|audited annual results|integrated filing \(financial\)|annual report|annual secretarial compliance report|voting results|agm|credit rating|business responsibility|secretarial audit report|website disclosure|dividend distribution policy|record date/i;
+function webRequired(r){
+  if(DB.web && typeof DB.web[r.id] === 'boolean') return DB.web[r.id];
+  return WEB_YES.test(r.t || '') || WEB_YES.test(r.p || '');
+}
+function webCell(r){
+  var on = webRequired(r);
+  return '<input type="checkbox" class="webchk" data-web="'+r.id+'"'+(on?' checked':'')+
+    ' title="Tick if this item is also published on the company website">';
+}
+
+function statusForEvent(r){
+  var f = filingOf(r.id);
+  if(f && f.on) return { k:'filed', label:'Done ' + fmtShort(f.on) };
+  return { k:'event', label:'Event-based' };
+}
+
+function renderDatedTable(rows, tbody, opts){
+  opts = opts || {};
+  var html = '', lastKey = '', n = 0, counters = {};
+  rows.forEach(function(r){
+    n++;
+    if(r.d && !opts.flat){
+      var qk = quarterOf(r.d);
+      if(qk !== lastKey){
+        html += '<tr class="month-row"><td colspan="8">'+quarterLabel(qk)+'</td></tr>';
+        lastKey = qk;
+      }
+    }
+    var st = r.d ? statusFor(r) : statusForEvent(r);
+    var numTxt = String(n);
+    var f = filingOf(r.id);
+    var tag = (r.sc === 'Spill' ? '<span class="tag-fy28">FY28</span>' : '') +
+              (!r.base ? '<span class="tag-custom">added</span>' : '') +
+              (r.base && DB.overrides[r.id] ? '<span class="tag-edited">edited</span>' : '');
+    var sub = r.d ? r.p : (r.p + (r.g ? ' — ' + r.g : ''));
+    html += '<tr class="'+(f&&f.on?'is-filed':'')+'" data-c="'+r.c+'" data-s="'+st.k+'"'+
+      ' data-f="'+freqKey(r)+'" data-q="'+quarterOf(r.d)+'" data-search="'+
+      esc((r.t+' '+(r.p||'')+' '+(r.o||'')+' '+(r.n||'')+' '+(r.g||'')).toLowerCase())+'">'+
+      '<td class="sr">'+numTxt+'</td>'+
+      '<td class="item"><span class="ttl">'+esc(r.t)+tag+'</span><span class="note">'+esc(sub)+'</span></td>'+
+      '<td class="tl-cell">'+esc(r.n || '')+'</td>'+
+      '<td class="date">'+(r.d ? fmt(r.d) : '—')+dueSub(r)+'</td>'+
+      '<td class="filed"><input type="date" class="dash-date" data-id="'+r.id+'" value="'+(f&&f.on?f.on:'')+'" title="Type the date the compliance was completed">'+
+      (f&&f.on ? '<span class="by">'+esc(f.by||'')+'</span>' : '')+'</td>'+
+      '<td class="web">'+webCell(r)+'</td>'+
+      '<td>'+pillHtml(st)+'</td>'+
+      '<td class="col-acts">'+(canEdit() ?
+        '<button class="row-act" data-edit="'+r.id+'">Edit</button>'+
+        (r.base ? '' : '<button class="row-act del" data-del="'+r.id+'">Delete</button>') : '')+'</td></tr>';
+  });
+  tbody.innerHTML = html;
+}
+
+/* ======================= equity compliance header ======================= */
+var freqFilter = 'all', quarterFilter = 'all';
+var FREQS = [
+  {k:'Monthly', l:'Monthly'},
+  {k:'Quarterly', l:'Quarter'},
+  {k:'Half-yearly', l:'Half Year'},
+  {k:'Annual', l:'Annual'},
+  {k:'Event', l:'Event base'},
+  {k:'Manual', l:'Manual Entry'}
+];
+function quarterOf(d){
+  if(!d) return 'EV';
+  var dt = parseD(d), y = dt.getFullYear(), m = dt.getMonth();
+  if(y === 2026 && m >= 3 && m <= 5) return 'Q1';
+  if(y === 2026 && m >= 6 && m <= 8) return 'Q2';
+  if(y === 2026 && m >= 9) return 'Q3';
+  if(y === 2027 && m <= 2) return 'Q4';
+  return 'OUT';
+}
+function freqKey(r){
+  if(!r.base) return 'Manual';
+  if(r.f === 'Quarterly') return 'Quarterly';
+  if(r.f === 'Half-yearly') return 'Half-yearly';
+  if(r.f === 'Annual') return 'Annual';
+  if(r.f === 'Monthly') return 'Monthly';
+  return 'Event';
+}
+function equityItems(){
+  return datedItems().filter(function(r){ return r.c !== 'CA' && r.sc !== 'Spill'; });
+}
+function renderEq(){
+  var all = equityItems();
+  var scope = quarterFilter === 'all' ? all : all.filter(function(r){ return quarterOf(r.d) === quarterFilter; });
+
+  $('#freqRow').innerHTML =
+    '<button class="chip" id="editToggle" aria-pressed="false">Edit items</button>' +
+    '<button class="btn btn-sm" id="addItemBtn" style="display:none">+ Add obligation</button>' +
+    '<button class="pop-btn" id="summaryBtn" aria-haspopup="dialog" title="Reporting type, total compliance and summary of due dates"><span class="pb-i">&#9662;</span></button>';
+
+  var filed = scope.filter(function(r){ return isFiled(r.id); });
+  var unfiled = scope.filter(function(r){ return !isFiled(r.id); });
+  var today = unfiled.filter(function(r){ return daysTo(r.d) === 0; });
+  var week = unfiled.filter(function(r){ var n = daysTo(r.d); return n > 0 && n <= 7; });
+  var over = unfiled.filter(function(r){ return daysTo(r.d) < 0; });
+  var queue = unfiled.filter(function(r){ return daysTo(r.d) > 7; });
+  var cards = [
+    {t:'Due in 7 Days', n:week.length, s:'Upcoming deadlines'},
+    {t:'SEBI Penalty Risk', n:over.length, s:(over.length ? over.length + ' past due, not filed' : 'Nothing overdue'), c:'warn'},
+    {t:'Completed', n:filed.length, s:'Disseminated on BSE/NSE', c:'ok'},
+    {t:'Pending Filings', n:queue.length, s:'Active statutory queue'}
+  ];
+  $('#eqKpis').innerHTML = cards.map(function(c){
+    return '<div class="eq-kpi ' + (c.c || '') + '"><div class="t">' + c.t + '</div>' +
+      '<div class="n">' + c.n + '</div><div class="s">' + c.s + '</div></div>';
+  }).join('');
+
+  var QS = [
+    {k:'Q1', l:'Quarter ended June', d:'30 Jun 2026'},
+    {k:'Q2', l:'Quarter ended September', d:'30 Sep 2026'},
+    {k:'Q3', l:'Quarter ended December', d:'31 Dec 2026'},
+    {k:'Q4', l:'Quarter ended March', d:'31 Mar 2027'}
+  ];
+  $('#qStrip').innerHTML = QS.map(function(q){
+    var n = all.filter(function(r){ return quarterOf(r.d) === q.k; }).length;
+    return '<button class="qbtn' + (quarterFilter === q.k ? ' on' : '') + '" data-q="' + q.k + '">' +
+      '<span class="ql">' + q.l + ' <b>' + q.d + '</b></span><span class="qn">' + n + '</span></button>';
+  }).join('');
+
+  var bits = [];
+  if(quarterFilter !== 'all') bits.push('Quarter ' + quarterFilter + ' only');
+  if(freqFilter !== 'all') bits.push(freqFilter + ' only');
+  if(bits.length){
+    $('#eqNote').style.display = '';
+    $('#eqNote').innerHTML = '<span>' + bits.join(' &nbsp;·&nbsp; ') + '</span><button id="eqClear">Clear these filters</button>';
+  } else {
+    $('#eqNote').innerHTML = '';
+    $('#eqNote').style.display = 'none';
+  }
+
+  $('#tblHead').textContent = quarterFilter === 'all' ? 'All quarters — FY 2026-27' : quarterLabel(quarterFilter);
+  var upd = DB.prefs.lastUpdate || '';
+  $('#sbUpdated').textContent = upd ? fmt(upd) : fmt(todayISO());
+}
+
+$('#freqRow').addEventListener('click', function(e){
+  if(e.target.closest('#summaryBtn')){ openSummary(); return; }
+  var b = e.target.closest('[data-freq]'); if(!b) return;
+  var k = b.getAttribute('data-freq');
+  freqFilter = (freqFilter === k) ? 'all' : k;
+  renderEq(); applyFilters();
+});
+$('#qStrip').addEventListener('click', function(e){
+  var b = e.target.closest('[data-q]'); if(!b) return;
+  var k = b.getAttribute('data-q');
+  quarterFilter = (quarterFilter === k) ? 'all' : k;
+  renderEq(); applyFilters();
+});
+
+
+/* ---- total compliances popup ---- */
+function totalScope(){
+  var all = equityItems();
+  return quarterFilter === 'all' ? all : all.filter(function(r){ return quarterOf(r.d) === quarterFilter; });
+}
+function renderTotalList(){
+  var scope = totalScope();
+  var QS = [['Q1','Quarter ended June 2026'],['Q2','Quarter ended September 2026'],
+            ['Q3','Quarter ended December 2026'],['Q4','Quarter ended March 2027']];
+  var all = equityItems();
+  var html = '<div class="tot-head"><span>Total Compliances</span><b>' + scope.length + '</b></div>' +
+    '<p class="tot-sub">Equity filings — SEBI LODR, PIT and SAST — for FY 2026-27' +
+    (quarterFilter === 'all' ? '' : ', quarter ' + quarterFilter + ' only') + '.</p>';
+
+  html += '<div class="tot-group">By quarter</div>';
+  html += QS.map(function(q){
+    var n = all.filter(function(r){ return quarterOf(r.d) === q[0]; }).length;
+    return '<div class="tot-row"><span>' + q[1] + '</span><span class="tn">' + n + '</span></div>';
+  }).join('');
+
+  html += '<div class="tot-group">By type of compliance</div>';
+  html += FREQS.map(function(f){
+    var n = scope.filter(function(r){ return freqKey(r) === f.k; }).length;
+    return '<div class="tot-row"><span>' + esc(f.l) + '</span><span class="tn">' + n + '</span></div>';
+  }).join('');
+
+  var filed = scope.filter(function(r){ return isFiled(r.id); }).length;
+  var over = scope.filter(function(r){ return !isFiled(r.id) && daysTo(r.d) < 0; }).length;
+  var pend = scope.length - filed - over;
+  html += '<div class="tot-group">By status</div>' +
+    '<div class="tot-row"><span>Filing done</span><span class="tn">' + filed + '</span></div>' +
+    '<div class="tot-row"><span>Overdue, not filed</span><span class="tn">' + over + '</span></div>' +
+    '<div class="tot-row"><span>Pending</span><span class="tn">' + pend + '</span></div>';
+  $('#totalList').innerHTML = html;
+}
+
+
+function renderReportList(){
+  var all = equityItems();
+  var scope = quarterFilter === 'all' ? all : all.filter(function(r){ return quarterOf(r.d) === quarterFilter; });
+  var rows = [{k:'all', l:'All types', n:scope.length}].concat(FREQS.map(function(f){
+    return { k:f.k, l:f.l, n:scope.filter(function(r){ return freqKey(r) === f.k; }).length };
+  }));
+  $('#reportList').innerHTML = rows.map(function(r){
+    return '<button class="report-opt' + (freqFilter === r.k ? ' on' : '') + '" data-pick="' + r.k + '">' +
+      '<span class="ro-l">' + esc(r.l) + '</span>' +
+      '<span class="ro-n">' + r.n + '</span></button>';
+  }).join('');
+}
+function renderDueList(){
+  var all = datedItems();
+  var unfiled = all.filter(function(r){ return !isFiled(r.id); });
+  var over = unfiled.filter(function(r){ return daysTo(r.d) < 0; }).length;
+  var today = unfiled.filter(function(r){ return daysTo(r.d) === 0; }).length;
+  var week = unfiled.filter(function(r){ var n = daysTo(r.d); return n > 0 && n <= 7; }).length;
+  var done = all.filter(function(r){ return isFiled(r.id); }).length;
+  $('#dueList').innerHTML =
+    '<div class="tot-head"><span>Summary of due dates</span><b>' + all.length + '</b></div>' +
+    '<p class="tot-sub">Every dated compliance in the calendar, filed or not.</p>' +
+    '<div class="tot-row"><span>Overdue, not filed</span><span class="tn" style="color:var(--rose)">' + over + '</span></div>' +
+    '<div class="tot-row"><span>Due today</span><span class="tn" style="color:var(--amber)">' + today + '</span></div>' +
+    '<div class="tot-row"><span>Due in the next 7 days</span><span class="tn">' + week + '</span></div>' +
+    '<div class="tot-row"><span>Completed and disseminated</span><span class="tn" style="color:var(--sage)">' + done + '</span></div>';
+}
+function showPane(k){
+  $$('#sumRail .sum-tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pane') === k); });
+  $$('.sum-pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + k); });
+}
+function openSummary(){
+  renderReportList(); renderTotalList(); renderDueList();
+  showPane('type');
+  $('#summaryModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeSummary(){
+  $('#summaryModal').hidden = true;
+  document.body.style.overflow = '';
+}
+$('#summaryClose').addEventListener('click', closeSummary);
+$('#summaryModal').addEventListener('click', function(e){ if(e.target === this) closeSummary(); });
+$('#sumRail').addEventListener('click', function(e){
+  var b = e.target.closest('[data-pane]'); if(!b) return;
+  showPane(b.getAttribute('data-pane'));
+});
+$('#reportList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-pick]'); if(!b) return;
+  freqFilter = b.getAttribute('data-pick');
+  closeSummary(); renderEq(); applyFilters();
+});
+$('#eqNote').addEventListener('click', function(e){
+  if(e.target.id !== 'eqClear') return;
+  freqFilter = 'all'; quarterFilter = 'all';
+  renderEq(); applyFilters();
+});
+
+/* ======================= filters ======================= */
+var CATS = [
+  {k:'all', l:'All'}, {k:'LODR', l:'SEBI LODR'}, {k:'PIT', l:'PIT'},
+  {k:'SAST', l:'SAST'}, {k:'CA', l:'Companies Act'}
+];
+var activeCat = 'all';
+
+
+function applyFilters(){
+  var st = $('#statusFilter') ? $('#statusFilter').value : 'all';
+  var q = $('#search') ? $('#search').value.trim().toLowerCase() : '';
+  var vis = 0;
+  $$('#panel-dash tbody tr').forEach(function(tr){
+    if(tr.classList.contains('month-row')) return;
+    if(!tr.hasAttribute('data-c')) return;
+    var isEvent = tr.getAttribute('data-c') === 'EV';
+    var catOk = isEvent || activeCat === 'all' || tr.getAttribute('data-c') === activeCat;
+    var stOk = st === 'all' || tr.getAttribute('data-s') === st;
+    var qOk = !q || (tr.getAttribute('data-search')||'').indexOf(q) >= 0;
+    var fOk = freqFilter === 'all' || tr.getAttribute('data-f') === freqFilter;
+    var qtrOk = quarterFilter === 'all' || tr.getAttribute('data-q') === quarterFilter;
+    var show = catOk && stOk && qOk && fOk && qtrOk;
+    tr.classList.toggle('hidden', !show);
+    if(show && !isEvent) vis++;
+  });
+  $$('#panel-dash tbody').forEach(function(tb){
+    var rows = Array.prototype.slice.call(tb.querySelectorAll('tr'));
+    rows.forEach(function(tr,i){
+      if(!tr.classList.contains('month-row')) return;
+      var has = false;
+      for(var j=i+1;j<rows.length;j++){
+        if(rows[j].classList.contains('month-row')) break;
+        if(!rows[j].classList.contains('hidden')){ has = true; break; }
+      }
+      tr.classList.toggle('hidden', !has);
+    });
+  });
+  if($('#visCount')) $('#visCount').textContent = vis + ' of ' + datedItems().length + ' dated items shown';
+}
+
+/* ======================= render: record ======================= */
+var recFilter = 'pending';
+$('#recChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if(!b) return;
+  recFilter = b.getAttribute('data-f');
+  $$('#recChips .chip').forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-f') === recFilter)); });
+  renderRecord();
+});
+$('#recSearch').addEventListener('input', renderRecord);
+
+function renderRecord(){
+  var q = $('#recSearch').value.trim().toLowerCase();
+  var rows = datedItems().filter(function(r){
+    var st = statusFor(r);
+    if(recFilter === 'pending' && st.k === 'filed') return false;
+    if(recFilter === 'overdue' && st.k !== 'overdue') return false;
+    if(recFilter === 'filed' && st.k !== 'filed') return false;
+    if(q && (r.t+' '+r.p+' '+r.o).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var ro = canEdit() ? '' : ' disabled';
+  $('#recBody').innerHTML = rows.length ? rows.map(function(r){
+    var st = statusFor(r), f = filingOf(r.id) || {};
+    return '<tr data-id="'+r.id+'">'+
+      '<td class="date">'+fmt(r.d)+'</td>'+
+      '<td class="item"><span class="ttl">'+esc(r.t)+'</span><span class="note">'+esc(r.p)+' · '+esc(r.f)+' · owner '+esc(r.o)+'</span></td>'+
+      '<td class="prov">'+esc(r.p)+'</td>'+
+      '<td>'+pillHtml(st)+'</td>'+
+      '<td><div class="rec-in">'+
+        '<input type="date" class="in-date" value="'+(f.on||'')+'"'+ro+'>'+
+        '<button class="btn btn-sm" data-today="1"'+ro+'>Today</button>'+
+        '<input type="text" class="in-ref" placeholder="Acknowledgement no. / remarks" value="'+esc(f.ref||'')+'"'+ro+'>'+
+      '</div></td>'+
+      '<td><div class="rec-in">'+
+        '<button class="btn btn-primary btn-sm" data-save="1"'+ro+'>Save</button>'+
+        (f.on ? '<button class="linkish" data-clear="1"'+ro+'>unfile</button>' : '')+
+      '</div></td></tr>';
+  }).join('') : '<tr><td colspan="6" style="padding:22px;color:var(--ink-dim);font-size:13px">Nothing in this view.</td></tr>';
+
+  $('#recCount').textContent = rows.length + ' shown';
+  renderLog();
+}
+
+$('#recBody').addEventListener('click', function(e){
+  var tr = e.target.closest('tr'); if(!tr) return;
+  var id = tr.getAttribute('data-id');
+  if(e.target.closest('[data-today]')){
+    tr.querySelector('.in-date').value = todayISO(); return;
+  }
+  if(e.target.closest('[data-clear]')){
+    delete DB.filings[id]; saveDB(); toast('Filing record removed');
+    renderRecord(); renderDash(); renderQueue(); return;
+  }
+  if(e.target.closest('[data-save]')){
+    if(!canEdit()){ toast(''); return; }
+    var on = tr.querySelector('.in-date').value;
+    var ref = tr.querySelector('.in-ref').value.trim();
+    if(!on){ toast('Pick the date the compliance was completed'); return; }
+    DB.filings[id] = { on:on, ref:ref, by:ME.name, at:new Date().toISOString() };
+    saveDB(); pushToScript(true); toast('Filed on '+fmt(on)+' — recorded');
+    renderRecord(); renderDash(); renderQueue(); buildDigest();
+  }
+});
+
+function renderLog(){
+  var items = Object.keys(DB.filings).map(function(id){
+    var f = DB.filings[id], row = DATA.filter(function(r){ return r.id === id; })[0];
+    if(!row || !f.on) return null;
+    return { id:id, row:row, f:f };
+  }).filter(Boolean).sort(function(a,b){ return a.f.on < b.f.on ? 1 : -1; });
+  $('#logList').innerHTML = items.length ? items.slice(0,40).map(function(it){
+    var late = it.f.on > it.row.d;
+    return '<div class="q"><div class="when">'+fmtShort(it.f.on)+'</div><div class="what">'+
+      '<b>'+esc(it.row.t)+'</b><span>'+esc(it.row.p)+' · due '+fmt(it.row.d)+' · '+esc(it.f.by||'')+
+      (late ? ' · <span style="color:var(--rose)">filed late</span>' : '')+
+      (it.f.ref ? ' · '+esc(it.f.ref) : '')+'</span></div></div>';
+  }).join('') : '<div class="q"><div class="what"><span>No filings recorded yet.</span></div></div>';
+}
+
+$('#csvBtn').addEventListener('click', function(){
+  var lines = [['Sr No','Compliance Item','Timeline','Due Date','Submission Date','Website Update','Status','Reference']];
+  datedItems().forEach(function(r,i){
+    var f = filingOf(r.id) || {};
+    lines.push([i+1, r.t, r.n||'', r.d||'', f.on||'', (webRequired(r) ? 'Yes' : 'No'), statusFor(r).label, f.ref||'']);
+  });
+  var csv = lines.map(function(l){
+    return l.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(',');
+  }).join('\r\n');
+  download('Ganesh_Housing_compliance_register_'+todayISO()+'.csv', csv, 'text/csv');
+  toast('Register exported');
+});
+
+function download(name, content, type){
+  var blob = new Blob([content], { type: type + ';charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* ======================= render: reminders ======================= */
+function queueItems(){
+  var lead = parseInt($('#leadDays').value, 10) || 7;
+  return datedItems().filter(function(r){
+    if(isFiled(r.id)) return false;
+    return daysTo(r.d) <= lead;
+  }).sort(function(a,b){ return a.d < b.d ? -1 : 1; });
+}
+
+function renderQueue(){
+  var q = queueItems();
+  var over = q.filter(function(r){ return daysTo(r.d) < 0; });
+  $('#queueSub').textContent = q.length
+    ? q.length+' unfiled item'+(q.length>1?'s':'')+' — '+over.length+' already past the due date. This list clears only when a filing date is recorded.'
+    : 'Nothing pending. Every dated item has a filing recorded.';
+  var pm = pendingMeetings();
+  var html = q.map(function(r){
+    var n = daysTo(r.d), cls = n < 0 ? ' over' : (n <= 7 ? ' soon' : '');
+    var when = n < 0 ? Math.abs(n)+'d over' : (n === 0 ? 'today' : 'in '+n+'d');
+    return '<div class="q'+cls+'"><div class="when">'+when+'</div><div class="what"><b>'+esc(r.t)+'</b>'+
+      '<span>due '+fmt(r.d)+' · '+esc(r.p)+' · '+esc(r.o)+'</span></div></div>';
+  }).join('');
+  if(pm.length){
+    html += '<div class="q-group">Meeting dates to be entered — ' + pm.length + '</div>';
+    html += pm.map(function(m){
+      var n = daysTo(m.due), cls = n < 0 ? ' over' : (n <= 30 ? ' soon' : '');
+      var when = n < 0 ? Math.abs(n)+'d over' : (n === 0 ? 'today' : 'in '+n+'d');
+      return '<div class="q'+cls+'"><div class="when">'+when+'</div><div class="what"><b>'+esc(m.body)+' — '+esc(m.label)+'</b>'+
+        '<span>window closes '+fmt(m.due)+' · meeting date not entered</span></div></div>';
+    }).join('');
+  }
+  if(!html) html = '<div class="q"><div class="what"><span>Queue empty.</span></div></div>';
+  $('#queueList').innerHTML = html;
+  $('#pillRem').textContent = q.length + pendingMeetings().length;
+  buildDigest();
+}
+
+function recipients(){
+  var list = DB.users.map(function(u){ return u.email; }).filter(Boolean);
+  var extra = ($('#extraMail').value||'').split(',');
+  extra.forEach(function(x){ x = x.trim(); if(x) list.push(x); });
+  var seen = {}, out = [];
+  list.forEach(function(x){ var k = x.toLowerCase(); if(!seen[k]){ seen[k] = 1; out.push(x); } });
+  return out;
+}
+
+function buildDigest(){
+  var q = queueItems();
+  var head = 'Ganesh Housing Limited — statutory compliance reminder\n'+
+             'BSE 526367 · NSE GANESHHOU · CIN L45200GJ1991PLC015817\n'+
+             'As at ' + fmt(todayISO()) + '\n\n';
+  if(!q.length){
+    $('#digest').value = head + 'Nothing is pending. Every dated obligation has a filing recorded in the calendar.\n';
+  } else {
+    var body = '';
+    var budget = 1500, used = 0, shown = 0;
+    q.forEach(function(r, i){
+      var n = daysTo(r.d);
+      var line = (i+1)+'. ' + fmt(r.d) + ' — ' + r.t + '\n   ' + r.p + ' · owner ' + r.o + ' · ' +
+                 (n < 0 ? Math.abs(n)+' days overdue' : (n === 0 ? 'due today' : 'due in '+n+' days')) + '\n';
+      if(used + line.length > budget) return;
+      body += line; used += line.length; shown++;
+    });
+    if(shown < q.length) body += '\n(+' + (q.length-shown) + ' more items — open the calendar for the full list)\n';
+    var pm = pendingMeetings();
+    if(pm.length){
+      body += '\nMEETING DATES NOT YET ENTERED (' + pm.length + ')\n';
+      pm.slice(0, 8).forEach(function(m, i){
+        body += '  ' + (i+1) + '. ' + m.body + ' — ' + m.label + ' (window closes ' + fmt(m.due) + ')\n';
+      });
+      body += '\n';
+    }
+    $('#digest').value = head + 'PENDING FILINGS (' + q.length + ')\n\n' + body +
+      '\nRecord the filing date on the calendar once the compliance is completed; the item then leaves this list.\n';
+  }
+  $('#digest').value += '\nTo: ' + recipients().join(', ') + '\n';
+  var ls = DB.prefs.lastSent;
+  $('#sentLine').textContent = ls ? ('Last reminder stamped ' + fmt(ls)) : 'No reminder sent yet.';
+}
+
+$('#leadDays').addEventListener('change', renderQueue);
+$('#extraMail').addEventListener('change', renderQueue);
+
+$('#savePrefs').addEventListener('click', function(){
+  DB.prefs.lead = parseInt($('#leadDays').value,10) || 7;
+  DB.prefs.extra = $('#extraMail').value.trim();
+  DB.prefs.incEvent = $('#incEvent').value;
+  saveDB(); renderQueue(); toast('Reminder settings saved');
+});
+
+$('#mailBtn').addEventListener('click', function(){
+  var q = queueItems();
+  var subject = 'Ganesh Housing Limited — ' + q.length + ' pending compliance item' + (q.length === 1 ? '' : 's') + ' as at ' + fmt(todayISO());
+  var to = recipients().join(',');
+  var body = $('#digest').value.replace(/[\s\S]*To: /, '');
+  var url = 'mailto:' + encodeURIComponent(to).replace(/%40/g,'@').replace(/%2C/g,',') +
+            '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.location.href = url;
+  DB.prefs.lastSent = todayISO(); saveDB(); buildDigest();
+  toast('Mail client opened with the digest');
+});
+
+$('#copyBtn').addEventListener('click', function(){
+  var ta = $('#digest');
+  ta.removeAttribute('readonly'); ta.select();
+  try{ document.execCommand('copy'); toast('Digest copied'); }
+  catch(e){ toast('Select the text and copy manually'); }
+  ta.setAttribute('readonly','readonly');
+});
+
+$('#markBtn').addEventListener('click', function(){
+  DB.prefs.lastSent = todayISO(); saveDB(); buildDigest(); toast('Stamped as sent today');
+});
+
+$('#icsBtn').addEventListener('click', function(){
+  var q = queueItems();
+  if(!q.length){ toast('Nothing pending to remind about'); return; }
+  var lead = parseInt($('#leadDays').value,10) || 7;
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  var out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ganesh Housing Limited//Compliance Calendar//EN','CALSCALE:GREGORIAN'];
+  q.forEach(function(r, i){
+    var due = parseD(r.d);
+    var start = new Date(due.getTime() - lead*DAY);
+    var t = new Date(); var today = new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    if(start < today) start = today;
+    var until = iso(due).replace(/-/g,'');
+    out.push('BEGIN:VEVENT');
+    out.push('UID:ghl-'+r.id+'-'+until+'@ganeshhousing.com');
+    out.push('DTSTAMP:'+stamp);
+    out.push('DTSTART;VALUE=DATE:'+iso(start).replace(/-/g,''));
+    out.push('DTEND;VALUE=DATE:'+iso(new Date(start.getTime()+DAY)).replace(/-/g,''));
+    out.push('RRULE:FREQ=DAILY;UNTIL='+until+'T235959Z');
+    out.push('SUMMARY:Unfiled — '+r.t.replace(/[,;]/g,' '));
+    out.push('DESCRIPTION:'+r.p.replace(/[,;]/g,' ')+' — due '+r.d+'. Record the filing date in the calendar once done.');
+    out.push('BEGIN:VALARM','TRIGGER:-PT9H','ACTION:DISPLAY','DESCRIPTION:Compliance reminder','END:VALARM');
+    out.push('END:VEVENT');
+  });
+  out.push('END:VCALENDAR');
+  download('Ganesh_Housing_compliance_reminders.ics', out.join('\r\n'), 'text/calendar');
+  toast('Calendar file downloaded — import it once');
+});
+
+/* ======================= render: team ======================= */
+function renderTeam(){
+  var list = DB.users;
+  $('#memberList').innerHTML = list.length ? list.map(function(u){
+    var ini = u.name.split(' ').map(function(x){ return x.charAt(0); }).join('').slice(0,2).toUpperCase();
+    return '<div class="member"><div class="av">'+esc(ini)+'</div>'+
+      '<div class="who"><b>'+esc(u.name)+'</b><span>'+esc(u.email || 'no email set')+'</span></div>'+
+      (u.name === ME.name ? '<span class="role">you</span>' : '<button class="linkish" data-del="'+esc(u.name)+'">remove</button>')+
+      '</div>';
+  }).join('') : '<div class="member"><div class="who"><span>No names yet — add the people who record filings.</span></div></div>';
+  $$('#memberList [data-del]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var nm = b.getAttribute('data-del');
+      if(!confirm('Remove '+nm+' from the team list?')) return;
+      DB.users = DB.users.filter(function(u){ return u.name !== nm; });
+      if(DB.acting === nm) delete DB.acting;
+      saveDB(); populateActing(); renderTeam(); renderQueue(); toast('Removed '+nm);
+    });
+  });
+}
+
+$('#addUserBtn').addEventListener('click', function(){
+  var name = $('#nuName').value.trim(), email = $('#nuEmail').value.trim();
+  $('#nuErr').textContent = '';
+  if(!name){ $('#nuErr').textContent = 'A name is needed for attribution.'; return; }
+  if(DB.users.some(function(u){ return u.name.toLowerCase() === name.toLowerCase(); })){
+    $('#nuErr').textContent = 'That name is already on the list.'; return;
+  }
+  DB.users.push({ name:name, email:email });
+  saveDB(); populateActing(); renderTeam(); renderQueue();
+  $('#nuName').value = ''; $('#nuEmail').value = '';
+  toast('Added ' + name);
+});
+
+
+/* ======================= meeting tracker ======================= */
+var MEET_DEFS = [
+  {id:'board', body:'Board of Directors', prov:'Sec 173, 174 · Reg 17(2)', q:'one-third of strength or three directors, incl. one ID',
+   slots:[['2026-06-30','Q1'],['2026-09-30','Q2'],['2026-12-31','Q3'],['2027-03-31','Q4']]},
+  {id:'audit', body:'Audit Committee', prov:'Sec 177 · Reg 18(2)', q:'two members or one-third, incl. two IDs',
+   slots:[['2026-06-30','Q1'],['2026-09-30','Q2'],['2026-12-31','Q3'],['2027-03-31','Q4']]},
+  {id:'rmc', body:'Risk Management Committee', prov:'Reg 21(3A), 21(3B)', q:'two members or one-third, incl. one director',
+   slots:[['2026-09-30','H1'],['2027-03-31','H2']]},
+  {id:'nrc', body:'Nomination & Remuneration Committee', prov:'Sec 178 · Reg 19', q:'as the board prescribes',
+   slots:[['2027-03-31','Annual']]},
+  {id:'src', body:'Stakeholders Relationship Committee', prov:'Sec 178 · Reg 20', q:'as the board prescribes; non-executive chair',
+   slots:[['2027-03-31','Annual']]},
+  {id:'ids', body:'Independent Directors — separate meeting', prov:'Reg 25(3)', q:'all independent directors present',
+   slots:[['2027-03-31','Annual']]},
+  {id:'csr', body:'CSR Committee', prov:'Sec 135', q:'as the board prescribes; one independent director',
+   slots:[['2027-03-31','Annual']]},
+  {id:'agm', body:'Annual General Meeting', prov:'Sec 96, 103 · Reg 36', q:'30 members present in person',
+   slots:[['2027-09-30','AGM']]}
+];
+function meetDate(k){ return (DB.meetings || {})[k] || ''; }
+function meetRows(){
+  var out = [];
+  MEET_DEFS.forEach(function(d){
+    d.slots.forEach(function(sl, i){
+      out.push({
+        key:d.id + '-' + (i+1), body:d.body, prov:d.prov, quorum:d.q,
+        label:sl[1], due:sl[0], n:i+1, total:d.slots.length,
+        date:meetDate(d.id + '-' + (i+1))
+      });
+    });
+  });
+  return out;
+}
+function pendingMeetings(){
+  return meetRows().filter(function(r){ return !r.date; }).sort(function(a,b){ return a.due < b.due ? -1 : 1; });
+}
+function meetStatus(r){
+  if(r.date) return { k:'filed', label:'Recorded ' + fmtShort(r.date) };
+  var n = daysTo(r.due);
+  if(n < 0) return { k:'overdue', label:'Overdue ' + Math.abs(n) + 'd' };
+  if(n === 0) return { k:'soon', label:'Window closes today' };
+  if(n <= 30) return { k:'soon', label:'Closes in ' + n + 'd' };
+  return { k:'upcoming', label: 'Closes in ' + n + 'd' };
+}
+function renderMeetings(){
+  var rows = meetRows();
+  var done = rows.filter(function(r){ return r.date; }).length;
+  var pend = rows.length - done;
+  var over = rows.filter(function(r){ return !r.date && daysTo(r.due) < 0; }).length;
+  $('#meetBar').innerHTML =
+    '<span><b>' + done + '</b> of ' + rows.length + ' meeting dates entered</span>' +
+    (pend ? '<span class="warn">' + pend + ' still pending' + (over ? ' — ' + over + ' past the window' : '') + '</span>'
+          : '<span>All meeting dates entered</span>');
+  $('#meetBody').innerHTML = rows.map(function(r){
+    var st = meetStatus(r);
+    return '<tr class="' + (r.date ? 'is-filed' : '') + '">' +
+      '<td class="item"><span class="ttl">' + esc(r.body) + '</span><span class="note">' + esc(r.prov) + ' · Quorum: ' + esc(r.quorum) + '</span></td>' +
+      '<td class="freq">Meeting ' + r.n + ' of ' + r.total + ' · ' + esc(r.label) + '</td>' +
+      '<td class="date">' + fmt(r.due) + '</td>' +
+      '<td><input type="date" class="meet-date" data-meet="' + r.key + '" value="' + r.date + '" title="Enter the date this meeting was held"></td>' +
+      '<td>' + stHtml(st) + '</td></tr>';
+  }).join('');
+}
+$('#meetBody').addEventListener('change', function(e){
+  var inp = e.target;
+  if(!inp.classList || !inp.classList.contains('meet-date')) return;
+  var k = inp.getAttribute('data-meet');
+  DB.meetings = DB.meetings || {};
+  if(inp.value){ DB.meetings[k] = inp.value; } else { delete DB.meetings[k]; }
+  saveDB(); renderMeetings(); renderQueue(); pushToScript(true);
+  toast(inp.value ? 'Meeting date recorded' : 'Meeting date cleared');
+});
+
+/* ======================= edit items ======================= */
+var editMode = false;
+$('#freqRow').addEventListener('click', function(e){
+  if(e.target.closest('#editToggle')){
+    editMode = !editMode;
+    document.body.classList.toggle('editing', editMode);
+    var t = $('#editToggle');
+    if(t){ t.setAttribute('aria-pressed', String(editMode)); t.textContent = editMode ? 'Done editing' : 'Edit items'; }
+    var a = $('#addItemBtn'); if(a) a.style.display = editMode ? '' : 'none';
+    return;
+  }
+  if(e.target.closest('#addItemBtn')){ openModal(null); }
+});
+$('#mainBody').addEventListener('click', onRowAct);
+$('#mainBody').addEventListener('change', onDashDate);
+$('#caBody').addEventListener('change', onDashDate);
+$('#caEventBody').addEventListener('change', onDashDate);
+$('#mainBody').addEventListener('change', onWebChange);
+$('#caBody').addEventListener('change', onWebChange);
+$('#caEventBody').addEventListener('change', onWebChange);
+
+function onDashDate(e){
+  var inp = e.target;
+  if(!inp || !inp.classList || !inp.classList.contains('dash-date')) return;
+  var id = inp.getAttribute('data-id');
+  if(!inp.value){
+    delete DB.filings[id]; saveDB(); renderAll();
+    toast('Filing date cleared'); return;
+  }
+  var prev = filingOf(id) || {};
+  DB.filings[id] = { on:inp.value, ref:prev.ref || '', by:ME.name, at:new Date().toISOString() };
+  saveDB(); renderAll(); pushToScript(true);
+  toast('Filed ' + fmt(inp.value) + ' — recorded');
+}
+$('#caBody').addEventListener('click', onRowAct);
+$('#caEventBody').addEventListener('click', onRowAct);
+
+function onWebChange(e){
+  var cb = e.target;
+  if(!cb || !cb.classList || !cb.classList.contains('webchk')) return;
+  var wid = cb.getAttribute('data-web');
+  var it = itemById(wid) || { t:'', p:'' };
+  DB.web = DB.web || {};
+  DB.web[wid] = cb.checked;
+  saveDB();
+  toast(cb.checked ? 'Marked: also published on the website' : 'Marked: not a website disclosure');
+}
+function onRowAct(e){
+  var ed = e.target.closest('[data-edit]');
+  if(ed){ openModal(ed.getAttribute('data-edit')); return; }
+  var del = e.target.closest('[data-del]');
+  if(del){ deleteItem(del.getAttribute('data-del')); }
+}
+
+var editingId = null;
+
+function openModal(id){
+  if(!canEdit()){ toast(''); return; }
+  editingId = id;
+  var it = id ? itemById(id) : null;
+  $('#mdTitle').textContent = it ? 'Edit obligation' : 'Add an obligation';
+  $('#mdT').value = it ? it.t : '';
+  $('#mdP').value = it ? (it.p || '') : '';
+  $('#mdD').value = it ? (it.d || '') : todayISO();
+  $('#mdF').value = it ? (it.f || 'Quarterly') : 'Quarterly';
+  $('#mdO').value = it ? (it.o || '') : '';
+  $('#mdR').value = it ? (it.r || 'High') : 'High';
+  $('#mdC').value = it ? (it.c || 'LODR') : 'LODR';
+  $('#mdS').value = it ? (it.sc || 'FY27') : 'FY27';
+  $('#mdN').value = it ? (it.n || '') : '';
+  $('#mdReset').hidden = !(it && it.base && DB.overrides[it.id]);
+  $('#mdDel').hidden = !(it && !it.base);
+  $('#mdErr').textContent = '';
+  $('#modal').hidden = false;
+  setTimeout(function(){ $('#mdT').focus(); }, 30);
+}
+
+function closeModal(){ $('#modal').hidden = true; editingId = null; }
+$('#mdClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+
+function modalRecord(){
+  return {
+    t: $('#mdT').value.trim(),
+    p: $('#mdP').value.trim() || '—',
+    d: $('#mdD').value,
+    f: $('#mdF').value,
+    o: $('#mdO').value.trim() || '—',
+    r: $('#mdR').value,
+    c: $('#mdC').value,
+    sc: $('#mdS').value,
+    n: $('#mdN').value.trim()
+  };
+}
+
+$('#mdSave').addEventListener('click', function(){
+  var rec = modalRecord();
+  if(!rec.t){ $('#mdErr').textContent = 'Give the obligation a name.'; return; }
+  /* a blank due date is allowed — the item then sits in the event-based table */
+  if(editingId){
+    var it = itemById(editingId);
+    if(it && it.base){ DB.overrides[editingId] = rec; }
+    else {
+      var c = DB.custom.filter(function(x){ return x.id === editingId; })[0];
+      if(c){ Object.assign(c, rec); }
+    }
+  } else {
+    rec.id = 'c' + Date.now();
+    DB.custom.push(rec);
+  }
+  var wasEdit = !!editingId;
+  saveDB(); closeModal(); renderAll();
+  toast(wasEdit ? 'Obligation updated' : 'Obligation added');
+});
+
+$('#mdReset').addEventListener('click', function(){
+  if(!editingId) return;
+  delete DB.overrides[editingId];
+  saveDB(); closeModal(); renderAll(); toast('Reverted to the built-in entry');
+});
+
+$('#mdDel').addEventListener('click', function(){
+  if(!editingId) return;
+  var id = editingId;
+  if(!confirm('Delete this item from the calendar?')) return;
+  DB.custom = DB.custom.filter(function(x){ return x.id !== id; });
+  delete DB.filings[id];
+  saveDB(); closeModal(); renderAll(); toast('Item deleted');
+});
+
+function deleteItem(id){
+  var it = itemById(id);
+  if(!it || it.base){ toast('Built-in items can be reset, not deleted'); return; }
+  if(!confirm('Delete “' + it.t + '” from the calendar?')) return;
+  DB.custom = DB.custom.filter(function(x){ return x.id !== id; });
+  delete DB.filings[id];
+  saveDB(); renderAll(); toast('Item deleted');
+}
+
+
+/* ======================= company identity ======================= */
+var DEFAULT_LOGO_SRC = $('#tbLogo').getAttribute('src');
+var DEFAULT_COMPANY = {
+  name:'Ganesh Housing Limited', nse:'GANESHHOU', bse:'526367',
+  cin:'L45200GJ1991PLC015817',
+  address:'Ganesh Corporate House, 100 ft Hebatpur-Thaltej Road, Ahmedabad 380054',
+  bseUrl:'https://www.bseindia.com/stock-share-price/ganesh-housing-corporation-ltd/ganeshhouc/526367/',
+  nseUrl:'https://www.nseindia.com/get-quotes/equity?symbol=GANESHHOU',
+  logo:''
+};
+function company(){ return Object.assign({}, DEFAULT_COMPANY, DB.company || {}); }
+
+function renderBrand(){
+  var c = company();
+  $('#tbName').textContent = c.name;
+  var parts = [];
+  if(c.bse){
+    var bseTxt = 'BSE ' + esc(c.bse);
+    parts.push(c.bseUrl ? '<a href="' + esc(c.bseUrl) + '" target="_blank" rel="noopener" title="Open the BSE page">' + bseTxt + '</a>' : bseTxt);
+  }
+  if(c.nse){
+    var nseTxt = 'NSE ' + esc(c.nse);
+    parts.push(c.nseUrl ? '<a href="' + esc(c.nseUrl) + '" target="_blank" rel="noopener" title="Open the NSE page">' + nseTxt + '</a>' : nseTxt);
+  }
+  if(c.cin) parts.push('CIN ' + esc(c.cin));
+  $('#tbCodes').innerHTML = parts.join(' &nbsp;·&nbsp; ');
+  $('#tbAddr').textContent = c.address || '';
+  $('#tbLogo').src = c.logo || DEFAULT_LOGO_SRC;
+  $('#tbLogo').alt = c.name;
+  document.title = c.name + ' — Compliance Calendar FY 2026-27';
+  var sel = $('#abCompany');
+  if(sel){
+    sel.innerHTML = '<option>' + esc(c.name) + '</option>';
+    sel.value = c.name;
+  }
+}
+
+function renderCompany(){
+  var c = company();
+  $('#coName').value = c.name; $('#coNse').value = c.nse; $('#coBse').value = c.bse;
+  $('#coCin').value = c.cin; $('#coAddr').value = c.address || '';
+  $('#coBseUrl').value = c.bseUrl || ''; $('#coNseUrl').value = c.nseUrl || '';
+  $('#coLogoImg').src = c.logo || DEFAULT_LOGO_SRC;
+  $('#coErr').textContent = '';
+  $('#coStamp').textContent = DB.company ? 'Custom details in use' : 'Built-in details';
+}
+
+$('#coSave').addEventListener('click', function(){
+  var name = $('#coName').value.trim();
+  if(!name){ $('#coErr').textContent = 'A company name is needed.'; return; }
+  DB.company = Object.assign(company(), {
+    name:name,
+    nse:$('#coNse').value.trim(),
+    bse:$('#coBse').value.trim(),
+    cin:$('#coCin').value.trim(),
+    address:$('#coAddr').value.trim(),
+    bseUrl:$('#coBseUrl').value.trim(),
+    nseUrl:$('#coNseUrl').value.trim()
+  });
+  saveDB(); renderBrand(); renderCompany();
+  toast('Company details saved');
+});
+$('#coCancel').addEventListener('click', function(){ renderCompany(); toast('Reverted'); });
+
+$('#coLogoFile').addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  if(f.size > 900000){ $('#coErr').textContent = 'That file is over 900 KB — use a smaller or SVG version.'; return; }
+  var rd = new FileReader();
+  rd.onload = function(){
+    DB.company = Object.assign(company(), { logo: rd.result });
+    saveDB(); renderBrand(); renderCompany(); toast('Logo updated');
+  };
+  rd.readAsDataURL(f);
+});
+$('#coLogoReset').addEventListener('click', function(){
+  DB.company = Object.assign(company(), { logo:'' });
+  saveDB(); renderBrand(); renderCompany(); toast('Default logo restored');
+});
+
+/* ======================= email reminders ======================= */
+function reminder(){
+  return Object.assign({
+    url:'', primary:'', secondary:'', hour:9, minute:30, people:[],
+    include:{ equity:true, ca:true, event:false, filed:false }, lastSync:null
+  }, DB.reminder || {});
+}
+function reminderRecipients(){
+  var r = reminder(), out = [], seen = {};
+  [r.primary, r.secondary].concat(r.people).forEach(function(x){
+    x = (x || '').trim();
+    if(!x) return;
+    var k = x.toLowerCase();
+    if(seen[k]) return;
+    seen[k] = 1; out.push(x);
+  });
+  return out;
+}
+
+function renderEmail(){
+  var r = reminder();
+  $('#emPrimary').value = r.primary || '';
+  $('#emSecondary').value = r.secondary || '';
+  var opts = '';
+  for(var h=0; h<24; h++){ opts += '<option value="'+h+'"'+(h===r.hour?' selected':'')+'>'+('0'+h).slice(-2)+':</option>'; }
+  $('#emHour').innerHTML = opts;
+  $('#emMin').value = String(r.minute === 0 ? 0 : 30);
+  $('#incEquity').checked = !!r.include.equity;
+  $('#incCa').checked = !!r.include.ca;
+  $('#incEvent').checked = !!r.include.event;
+  $('#incFiled').checked = !!r.include.filed;
+  $('#emPeople').innerHTML = reminderRecipients().length ? reminderRecipients().map(function(x){
+    return '<div class="member"><div class="av">'+esc(x.charAt(0).toUpperCase())+'</div>'+
+      '<div class="who"><b>'+esc(x)+'</b><span>'+(x===r.primary?'primary':(x===r.secondary?'secondary':'recipient'))+'</span></div>'+
+      '<button class="linkish" data-rm="'+esc(x)+'">remove</button></div>';
+  }).join('') : '<div class="member"><div class="who"><span>No recipients yet — add the people who should get the morning email.</span></div></div>';
+  $$('#emPeople [data-rm]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var mail = b.getAttribute('data-rm');
+      if(mail === r.primary) $('#emPrimary').value = '';
+      if(mail === r.secondary) $('#emSecondary').value = '';
+      saveEmail({ silent:true });
+      DB.reminder.people = reminder().people.filter(function(x){ return x.toLowerCase() !== mail.toLowerCase(); });
+      saveDB(); renderEmail(); toast('Removed ' + mail);
+    });
+  });
+  $('#emCount').textContent = buildPayload().items.length + ' items will be sent';
+}
+
+function saveEmail(opts){
+  opts = opts || {};
+  var cur = reminder();
+  DB.reminder = {
+    url: cur.url || '',
+    primary: $('#emPrimary').value.trim(),
+    secondary: $('#emSecondary').value.trim(),
+    hour: parseInt($('#emHour').value,10),
+    minute: parseInt($('#emMin').value,10),
+    people: cur.people,
+    include: {
+      equity: $('#incEquity').checked, ca: $('#incCa').checked,
+      event: $('#incEvent').checked, filed: $('#incFiled').checked
+    },
+    lastSync: cur.lastSync
+  };
+  saveDB();
+  if(!opts.silent){ renderEmail(); toast('Reminder settings saved'); }
+}
+
+$('#emSaveAll').addEventListener('click', function(){ saveEmail(); });
+
+$('#emAdd').addEventListener('click', function(){
+  var v = $('#emNew').value.trim();
+  $('#emErr').textContent = '';
+  if(!v || v.indexOf('@') < 0){ $('#emErr').textContent = 'Enter a valid email address.'; return; }
+  saveEmail({ silent:true });
+  var r = reminder();
+  if(reminderRecipients().some(function(x){ return x.toLowerCase() === v.toLowerCase(); })){
+    $('#emErr').textContent = 'That address is already on the list.'; return;
+  }
+  r.people.push(v);
+  DB.reminder = r; saveDB();
+  $('#emNew').value = '';
+  renderEmail(); toast('Added ' + v);
+});
+
+function buildPayload(){
+  var r = reminder(), c = company(), inc = r.include, items = [], sr = 0;
+  datedItems().forEach(function(it){
+    var isCa = it.c === 'CA';
+    if(isCa && !inc.ca) return;
+    if(!isCa && !inc.equity) return;
+    var f = filingOf(it.id);
+    if(f && f.on && !inc.filed) return;
+    items.push({ sr:++sr, item:it.t, timeline:it.n || '', dueDate:it.d,
+      submissionDate:(f && f.on) || '', status:statusFor(it).label, category:it.c });
+  });
+  if(inc.event){
+    allItems().filter(function(x){ return !x.d; }).forEach(function(it){
+      var f = filingOf(it.id);
+      if(f && f.on && !inc.filed) return;
+      items.push({ sr:++sr, item:it.t, timeline:it.n || '', dueDate:'On event',
+        submissionDate:(f && f.on) || '', status:(f && f.on) ? 'Done' : 'Event-based', category:'EV' });
+    });
+  }
+  var meets = pendingMeetings().map(function(m){
+    return { body:m.body, requirement:'Meeting ' + m.n + ' of ' + m.total + ' · ' + m.label,
+             dueDate:m.due, quorum:m.quorum };
+  });
+  meets.forEach(function(m){
+    items.push({ sr:++sr, item:m.body + ' — ' + m.requirement, timeline:'Quorum: ' + m.quorum,
+      dueDate:m.dueDate, submissionDate:'', status:'Meeting date not entered', category:'MEET' });
+  });
+  return {
+    company:c.name, nse:c.nse, bse:c.bse, cin:c.cin,
+    generatedAt:new Date().toISOString(),
+    recipients:reminderRecipients(), include:inc, items:items, meetings:meets
+  };
+}
+
+function pushToScript(silent){
+  var r = reminder();
+  if(!r.url){ if(!silent) toast('No reminder script is linked to this calendar'); return; }
+  fetch(r.url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(buildPayload()) })
+    .then(function(res){ return res.text(); })
+    .then(function(){
+      DB.reminder = reminder(); DB.reminder.lastSync = new Date().toISOString();
+      saveDB(); if($('#panel-email').classList.contains('active')) renderEmail();
+    })
+    .catch(function(){ /* offline or script unreachable — the local copy is still current */ });
+}
+
+$('#emSendNow').addEventListener('click', function(){ saveEmail({ silent:true }); pushToScript(false); });
+/* ======================= backup ======================= */
+function backupObject(){
+  return {
+    version:2, exportedAt:new Date().toISOString(),
+    company:company(), users:DB.users, filings:DB.filings, overrides:DB.overrides,
+    custom:DB.custom, prefs:DB.prefs, reminder:DB.reminder || {}, acting:DB.acting || ''
+  };
+}
+function renderBackup(){
+  var nf = Object.keys(DB.filings || {}).filter(function(k){ return DB.filings[k] && DB.filings[k].on; }).length;
+  var no = Object.keys(DB.overrides || {}).length;
+  var nc = (DB.custom || []).length;
+  $('#bkStats').textContent = nf + ' filings recorded · ' + no + ' items edited · ' + nc + ' items added · ' + DB.users.length + ' team names';
+  $('#bkLast').textContent = DB.prefs.lastBackup ? ('Last backup: ' + fmt(DB.prefs.lastBackup)) : 'No backup taken yet.';
+  $('#bkErr').textContent = '';
+}
+$('#bkDownload').addEventListener('click', function(){
+  download('compliance-backup-' + todayISO() + '.json', JSON.stringify(backupObject(), null, 2), 'application/json');
+  DB.prefs.lastBackup = todayISO(); saveDB(); renderBackup(); toast('Backup downloaded');
+});
+$('#bkCsv').addEventListener('click', function(){ $('#csvBtn').click(); });
+$('#bkRestore').addEventListener('click', function(){
+  var f = $('#bkFile').files && $('#bkFile').files[0];
+  if(!f){ $('#bkErr').textContent = 'Choose a backup file first.'; return; }
+  var rd = new FileReader();
+  rd.onload = function(){
+    var data;
+    try{ data = JSON.parse(rd.result); }
+    catch(e){ $('#bkErr').textContent = 'That file is not valid JSON.'; return; }
+    if(!data || typeof data !== 'object' || !data.filings){
+      $('#bkErr').textContent = 'That does not look like a backup from this page.'; return;
+    }
+    if(!confirm('Replace everything in this browser with the backup dated ' + (data.exportedAt || '').slice(0,10) + '?')) return;
+    DB = {
+      users:data.users || [], filings:data.filings || {}, overrides:data.overrides || {},
+      custom:Array.isArray(data.custom) ? data.custom : [], company:data.company || null,
+      reminder:data.reminder || null, acting:data.acting || '',
+      prefs:Object.assign({ lead:7, extra:'', incEvent:'no', lastSent:null, lastBackup:null }, data.prefs || {})
+    };
+    saveDB(); renderBrand(); populateActing(); renderAll(); renderBackup();
+    toast('Backup restored');
+  };
+  rd.readAsText(f);
+});
+
+
+/* ======================= settings popups ======================= */
+function openSettings(t){
+  var panel = document.getElementById('panel-' + t);
+  if(!panel) return;
+  $('#settingsBody').appendChild(panel);
+  $$('#settingsBody .panel').forEach(function(p){ p.classList.remove('active'); });
+  panel.classList.add('active');
+  $('#settingsTitle').textContent = (t === 'email') ? 'Email reminders' : (t === 'company' ? 'Company details' : 'Backup and restore');
+  $('#settingsModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  if(t === 'email') renderEmail();
+  if(t === 'backup') renderBackup();
+  if(t === 'company') renderCompany();
+}
+function closeSettings(){
+  $('#settingsModal').hidden = true;
+  document.body.style.overflow = '';
+  $$('#settingsBody .panel').forEach(function(p){ p.classList.remove('active'); });
+}
+$('#settingsClose').addEventListener('click', closeSettings);
+$('#settingsModal').addEventListener('click', function(e){ if(e.target === this) closeSettings(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !$('#settingsModal').hidden) closeSettings();
+});
+
+
+/* ======================= export to excel ======================= */
+function exportEquityExcel(){
+  var c = company(), counters = {}, aoa = [];
+  var rows = allItems().filter(function(r){ return r.d && r.c !== 'CA'; })
+    .sort(function(a,b){ return a.d < b.d ? -1 : 1; });
+  aoa.push([c.name + ' — Equity compliances, FY 2026-27']);
+  aoa.push(['BSE ' + (c.bse || '') + '   ·   NSE ' + (c.nse || '') + '   ·   CIN ' + (c.cin || '')]);
+  aoa.push(['Generated ' + fmt(todayISO()) + '   ·   ' + rows.length + ' compliances']);
+  aoa.push([]);
+  aoa.push(['Sr No','Compliance Item','Provision','Frequency','Timeline','Due Date','Submission Date','Website Update','Status','Applies to']);
+  rows.forEach(function(r){
+    var grp = (r.f === 'Annual') ? 'A' : quarterOf(r.d);
+    if(grp === 'OUT') grp = 'A';
+    counters[grp] = (counters[grp] || 0) + 1;
+    var f = filingOf(r.id);
+    aoa.push([
+      grp + '-' + counters[grp], r.t, r.p, r.f, r.n, r.d,
+      (f && f.on) || '', webRequired(r) ? 'Yes' : 'No', statusFor(r).label,
+      (r.sc === 'Spill' ? 'FY 2027-28' : 'FY 2026-27')
+    ]);
+  });
+  var name = 'Equity_compliances_' + todayISO();
+  if(window.XLSX && XLSX.utils){
+    var wb = XLSX.utils.book_new();
+    var ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{wch:8},{wch:52},{wch:26},{wch:13},{wch:34},{wch:13},{wch:15},{wch:14},{wch:18},{wch:14}];
+    XLSX.utils.book_append_sheet(wb, ws, 'Equity compliances');
+    XLSX.writeFile(wb, name + '.xlsx');
+    toast('Excel file downloaded');
+    return;
+  }
+  var L = String.fromCharCode(60), R = String.fromCharCode(62);
+  var body = aoa.map(function(row){
+    return L + 'tr' + R + row.map(function(cell){
+      return L + 'td' + R + String(cell == null ? '' : cell).replace(/&/g,'&amp;').replace(/</g,'&lt;') + L + '/td' + R;
+    }).join('') + L + '/tr' + R;
+  }).join('');
+  var html = L + 'html' + R + L + 'head' + R + L + 'meta charset="utf-8"' + R + L + '/head' + R +
+             L + 'body' + R + L + 'table border="1"' + R + body + L + '/table' + R + L + '/body' + R + L + '/html' + R;
+  download(name + '.xls', html, 'application/vnd.ms-excel');
+  toast('Excel file downloaded');
+}
+
+
+$('#abCompany').addEventListener('change', function(){ openSettings('company'); });
+$('#abFy').addEventListener('change', function(){
+  if(this.value === 'fy28'){
+    var sec = $$('#panel-dash section').filter(function(x){ return /Spill-over|2027-28/i.test(x.textContent.slice(0,120)); })[0];
+    if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+$('.ab-in').addEventListener('click', function(e){
+  var b = e.target.closest('[data-open]');
+  if(b){ openSettings(b.getAttribute('data-open')); return; }
+  if(e.target.id === 'abExport'){ exportEquityExcel(); }
+  if(e.target.id === 'abRestore'){
+    var f = $('#bkFile'); if(f) f.focus();
+  }
+});
+
+
+$('#subTabs').addEventListener('click', function(e){
+  var b = e.target.closest('[data-sub]'); if(!b) return;
+  var k = b.getAttribute('data-sub');
+  $$('#subTabs .subtab').forEach(function(x){ x.classList.toggle('on', x === b); });
+  $$('.subpanel').forEach(function(pp){ pp.classList.toggle('on', pp.id === 'sub-' + k); });
+});
+
+
+/* ======================= import submission dates ======================= */
+var IMP_RULES = [
+  [/shareholding pattern/i, 'Shareholding Pattern'],
+  [/newspaper/i, 'Newspaper Publication'],
+  [/voting result|scrutinis|scrutiniz/i, 'Voting Results'],
+  [/integrated filing.*governance|corporate governance|investor grievance/i, 'Integrated Filing – Governance'],
+  [/integrated filing.*financial|financial result|unaudited|audited financial/i, 'Integrated Filing – Financials'],
+  [/secretarial compliance/i, 'Annual Secretarial Compliance Report'],
+  [/compliance certificate/i, 'Compliance Certificate'],
+  [/annual report/i, 'Annual Report'],
+  [/aoc.?4/i, 'AOC-4'],
+  [/mgt.?7|annual return/i, 'MGT-7'],
+  [/investor presentation/i, 'Investor Presentation'],
+  [/monitoring agency/i, 'Monitoring Agency'],
+  [/reconciliation of share capital|share capital audit/i, 'Reconciliation of Share Capital Audit'],
+  [/74\s*\(\s*5\s*\)|dematerialis|demat/i, '74 (5)'],
+  [/40\s*\(\s*9\s*\)|transfer and transmission|certificate from practising/i, '40 (9)'],
+  [/trading window/i, 'Closure of Trading Window'],
+  [/dir.?3|kyc/i, 'DIR-3 KYC'],
+  [/dpt.?3|deposit/i, 'DPT-3'],
+  [/msme/i, 'MSME-1'],
+  [/csr/i, 'CSR-2'],
+  [/secretarial audit|mr.?3/i, 'Secretarial Audit Report']
+];
+var IMP_MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+
+function impDate(line){
+  var m;
+  if((m = line.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/))){
+    var d = +m[1], mo = +m[2], y = +m[3];
+    if(mo > 12){ var t = d; d = mo; mo = t; }
+    return iso(new Date(y, mo-1, d));
+  }
+  if((m = line.match(/(\d{1,2})[\s\-]([A-Za-z]{3,})[\s\-,]+(\d{4})/))){
+    var mo2 = IMP_MON[m[2].slice(0,3).toLowerCase()];
+    if(mo2) return iso(new Date(+m[3], mo2-1, +m[1]));
+  }
+  if((m = line.match(/(\d{4})-(\d{2})-(\d{2})/))) return m[0];
+  return '';
+}
+
+function impMatch(subject, when){
+  var wd = parseD(when);
+  for(var i = 0; i < IMP_RULES.length; i++){
+    if(!IMP_RULES[i][0].test(subject)) continue;
+    var phrase = IMP_RULES[i][1].toLowerCase(), best = null, bestGap = 1e9;
+    datedItems().forEach(function(r){
+      if(r.t.toLowerCase().indexOf(phrase) < 0) return;
+      var gap = Math.round((wd - parseD(r.d)) / 86400000);
+      if(gap < -75 || gap > 120) return;
+      if(Math.abs(gap) < bestGap){ bestGap = Math.abs(gap); best = r; }
+    });
+    if(best) return best;
+  }
+  return null;
+}
+
+function impParse(){
+  var lines = ($('#impText').value || '').split(/\r?\n/);
+  var out = [];
+  lines.forEach(function(line){
+    if(!line.trim()) return;
+    var when = impDate(line);
+    if(!when) return;
+    var subject = line.replace(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/, ' ')
+                       .replace(/(\d{1,2})[\s\-]([A-Za-z]{3,})[\s\-,]+(\d{4})/, ' ')
+                       .replace(/\d{4}-\d{2}-\d{2}/, ' ')
+                       .replace(/\s+/g, ' ').trim();
+    out.push({ when:when, subject:subject, item:impMatch(subject, when) });
+  });
+  return out;
+}
+
+function impRender(rows){
+  if(!rows.length){
+    $('#impOut').innerHTML = '';
+    $('#impStat').textContent = 'Nothing recognised — each line needs a date and the subject.';
+    return;
+  }
+  var hit = rows.filter(function(r){ return r.item; }).length;
+  $('#impStat').textContent = hit + ' of ' + rows.length + ' lines matched';
+  $('#impOut').innerHTML = rows.map(function(r){
+    return '<div class="imp-row' + (r.item ? '' : ' no') + '">' +
+      '<span class="id">' + fmt(r.when) + '</span>' +
+      '<span class="isub">' + esc(r.subject.slice(0, 90)) + '</span>' +
+      '<span class="im">' + (r.item ? esc(r.item.t) + '<small>due ' + fmt(r.item.d) + '</small>' : 'no match — set it by hand') + '</span></div>';
+  }).join('');
+}
+
+$('#impPreview').addEventListener('click', function(){ impRender(impParse()); });
+
+$('#impApply').addEventListener('click', function(){
+  var rows = impParse(), n = 0;
+  rows.forEach(function(r){
+    if(!r.item) return;
+    DB.filings[r.item.id] = { on:r.when, ref:'Imported from exchange', by:ME.name, at:new Date().toISOString() };
+    n++;
+  });
+  if(!n){ toast('Nothing to apply — no line matched'); return; }
+  saveDB(); renderAll(); pushToScript(true);
+  impRender(rows);
+  toast(n + ' submission dates recorded');
+});
+
+/* ======================= boot ======================= */
+function renderAll(){
+  renderDash(); renderRecord(); renderQueue(); renderTeam(); buildDigest();
+  applyFilters();
+}
+function toast(msg){
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+(function boot(){
+  enterApp();
+})();
+</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" async></script>
+</body>
+</html>
