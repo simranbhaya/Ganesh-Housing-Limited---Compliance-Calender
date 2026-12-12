@@ -60,6 +60,73 @@ def nse():
             print(f"NSE via {host} failed: {e}")
     return out
 
+SECTIONS = [
+    # label used in the subject (the dashboard matches on these words), candidate NSE endpoints
+    ("Shareholding Pattern", ["/api/corporate-share-holdings-master?index=equities&symbol={sym}"]),
+    ("Integrated Filing - Governance Corporate Governance Report", ["/api/corporate-governance?index=equities&symbol={sym}"]),
+    ("Annual Secretarial Compliance Report", ["/api/corporate-secretarial-compliance?index=equities&symbol={sym}"]),
+]
+DATE_KEYS = ["submissionDate", "submission_date", "submitDate", "broadcastDate", "broadcast_date", "filingDate",
+             "filing_date", "an_dt", "sort_date", "creation_Date", "disseminationDateTime", "dissemination_date"]
+FMTS = ["%d-%b-%Y %H:%M:%S", "%d-%b-%Y %H:%M", "%d-%b-%Y", "%d-%m-%Y %H:%M:%S", "%d-%m-%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d-%B-%Y"]
+
+def to_date(v):
+    v = str(v or "").strip()
+    if not v: return None
+    v = v[:1] + v[1:].title() if v[:2].isdigit() and "-" in v[:4] else v
+    for f in FMTS:
+        for cut in (len(v), 20, 17, 11, 10):
+            try: return datetime.strptime(v[:cut].strip(), f).date()
+            except ValueError: pass
+    return None
+
+def pick_url(rec):
+    best = ""
+    for k, v in rec.items():
+        if isinstance(v, str) and v.lower().startswith("http"):
+            if v.lower().split("?")[0].endswith(".pdf"): return v
+            if not best or "attach" in k.lower() or "pdf" in k.lower(): best = v
+    return best
+
+def nse_more():
+    out = []
+    host = "https://www.nseindia.com"
+    try:
+        s = requests.Session()
+        s.headers.update({"User-Agent": UA, "Accept": "application/json, text/plain, */*",
+                          "Accept-Language": "en-US,en;q=0.9", "Referer": host + "/"})
+        s.get(host + "/", timeout=20)
+        s.get(host + "/companies-listing/corporate-filings-announcements", timeout=20)
+        time.sleep(1)
+    except Exception as e:
+        print(f"NSE more sections: could not start session: {e}")
+        return out
+    for label, urls in SECTIONS:
+        for path in urls:
+            try:
+                r = s.get(host + path.format(sym=SYMBOL), timeout=30)
+                data = r.json() if r.status_code == 200 else None
+                recs = data if isinstance(data, list) else (data or {}).get("data") if isinstance(data, dict) else None
+                n = 0
+                if isinstance(recs, list):
+                    for rec in recs:
+                        if not isinstance(rec, dict): continue
+                        d = next((to_date(rec[k]) for k in DATE_KEYS if k in rec and to_date(rec[k])), None)
+                        if not d or d < FROM or d > TO: continue
+                        out.append({"date": d.isoformat(), "subject": label, "pdf": pick_url(rec), "source": "NSE-more"})
+                        n += 1
+                print(f"  NSE section [{label.split(' ')[0]}] {path.split('?')[0]}: HTTP {r.status_code}, "
+                      f"{len(recs) if isinstance(recs, list) else 'no list'} records, {n} used")
+                if isinstance(recs, list) and recs and isinstance(recs[0], dict):
+                    print("    fields:", ", ".join(list(recs[0].keys())[:25]))
+                    print("    first record:", json.dumps(recs[0], default=str)[:350])
+                elif isinstance(data, dict):
+                    print("    response keys:", ", ".join(list(data.keys())[:20]))
+            except Exception as e:
+                print(f"  NSE section [{label.split(' ')[0]}] {path.split('?')[0]} failed: {e}")
+            time.sleep(0.5)
+    return out
+
 def bse():
     out, page = [], 1
     try:
@@ -91,7 +158,7 @@ def bse():
 
 if __name__ == "__main__":
     import os
-    fresh = nse() + bse()
+    fresh = nse() + nse_more() + bse()
     old = []
     if os.path.exists(OUT):
         try: old = json.load(open(OUT, encoding="utf-8"))
