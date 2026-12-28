@@ -8,7 +8,7 @@
  {
   "date": "2025-04-17",
   "subject": "Shareholding Pattern as on 31-MAR-2025",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_197778_1417528_17042025052423_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
@@ -206,7 +206,7 @@
  {
   "date": "2025-07-19",
   "subject": "Shareholding Pattern as on 30-JUN-2025",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1488015_19072025072235_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
@@ -356,7 +356,7 @@
  {
   "date": "2025-10-10",
   "subject": "Shareholding Pattern as on 30-SEP-2025",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1544201_10102025023712_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
@@ -480,6 +480,12 @@
   "source": "NSE"
  },
  {
+  "date": "2026-01-16",
+  "subject": "Shareholding Pattern as on 31-DEC-2025",
+  "pdf": "",
+  "source": "NSE-more"
+ },
+ {
   "date": "2026-01-30",
   "subject": "Board Meeting Intimation Prior Intimation of Board Meeting Board Meeting Intimation GANESH HOUSING LIMITED has informed the Exchange about  meeting on 06-Feb-2026",
   "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_77021_1614114_30012026121822_WEB.xml",
@@ -565,6 +571,12 @@
  },
  {
   "date": "2026-02-24",
+  "subject": "Shareholding Pattern (revised) as on 31-DEC-2025",
+  "pdf": "",
+  "source": "NSE-more"
+ },
+ {
+  "date": "2026-02-24",
   "subject": "Shareholding Pattern as on 31-DEC-2025",
   "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1629611_24022026062203_WEB.xml",
   "source": "NSE-more"
@@ -584,7 +596,7 @@
  {
   "date": "2026-04-21",
   "subject": "Shareholding Pattern as on 31-MAR-2026",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1656236_21042026035836_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
@@ -752,7 +764,7 @@
  {
   "date": "2026-07-15",
   "subject": "Shareholding Pattern as on 30-JUN-2026",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1692778_15072026104549_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
@@ -890,7 +902,7 @@
  {
   "date": "2026-10-13",
   "subject": "Shareholding Pattern as on 30-SEP-2026",
-  "pdf": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736677_13102026124818_WEB.xml",
+  "pdf": "",
   "source": "NSE-more"
  },
  {
